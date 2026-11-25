@@ -1,7 +1,8 @@
 /**
- * Black Friday BOGO Month — /black-friday-deal
- * Gold Plan: pay 1× 28-day cycle at the locked-in first-class rate ($124),
- * next 28-day cycle credited 100% off. New members only. 20 passes.
+ * Black Friday New Year Resolution deal — /black-friday-deal
+ * Pay for January Gold ($124) → unlimited classes all December free,
+ * then 8 classes/month in January. No renewal until Feb 1, 2027.
+ * Completely new members only (existing + past members ineligible).
  *
  * Launch: Fri Nov 27, 2026 · 7:00 AM America/Chicago
  * Ends:   Fri Nov 27, 2026 · 7:00 PM America/Chicago (12 hours)
@@ -10,7 +11,7 @@
 export const META_PIXEL_ID = "1976276599649833" as const
 
 /** Staff / CRM identification — passed into checkout query params. */
-export const STAFF_PROMO_TAG = "BF_BOGO_GOLD_2026" as const
+export const STAFF_PROMO_TAG = "BF_NY_RESOLUTION_GOLD_2026" as const
 
 export const CHECKOUT_URL =
   "https://studioe-danceclassestraining.com/black-friday-deal" as const
@@ -18,31 +19,32 @@ export const CHECKOUT_URL =
 export const UTM = {
   utm_source: "meta",
   utm_medium: "paid_social",
-  utm_campaign: "black_friday_bogo_gold",
+  utm_campaign: "black_friday_ny_resolution_gold",
 } as const
 
-/** Extra params so staff can identify Black Friday BOGO purchases. */
+/** Extra params so staff can identify Black Friday deal purchases. */
 export const CHECKOUT_PROMO_PARAMS = {
-  promo: "black_friday_bogo",
+  promo: "black_friday_ny_resolution",
   tag: STAFF_PROMO_TAG,
-  offer: "bogo_month_gold",
+  offer: "pay_january_december_free",
   staff_flag: STAFF_PROMO_TAG,
 } as const
 
 export const LAUNCH_MS = Date.parse("2026-11-27T07:00:00-06:00")
 export const EXPIRE_MS = Date.parse("2026-11-27T19:00:00-06:00")
+export const RENEWAL_MS = Date.parse("2027-02-01T00:00:00-06:00")
 
 export const PRICING = {
   /** Locked-in Gold Plan rate when signing up before first class (membership page). */
   goldRate: 124,
   /** Standard Gold Plan rate without the first-class discount. */
   goldRegular: 169,
-  billingLabel: "every 4 weeks",
+  billingLabel: "every 28 days",
+  renewalLabel: "February 1, 2027",
 } as const
 
 export const CAPACITY = {
   total: 20,
-  /** Spots left at launch; trickle toward 1 by expiration. */
   startLeft: 20,
   endLeft: 1,
 } as const
@@ -70,8 +72,6 @@ export const SOCIAL = {
 
 const VIBES =
   "https://rnlubphxootnmsurnuvr.supabase.co/storage/v1/object/public/assetsv1/Vibes" as const
-const POPUPS =
-  "https://rnlubphxootnmsurnuvr.supabase.co/storage/v1/object/public/assetsv1/Popups" as const
 
 export const ASSETS = {
   hero: `${VIBES}/Wide_group.jpg`,
@@ -82,16 +82,6 @@ export const ASSETS = {
     { src: `${VIBES}/DSC05448.jpg`, alt: "Members smiling and connecting at Studio E" },
     { src: `${VIBES}/DSC05316.jpg`, alt: "Partnerwork practice at Studio E" },
     { src: `${VIBES}/IMG_1101.JPG`, alt: "Instructor leading a Studio E class" },
-  ],
-  videos: [
-    {
-      src: `${POPUPS}/Wepa_Vid.mp4`,
-      label: "Cumbia Wepa class energy",
-    },
-    {
-      src: `${POPUPS}/Merengue_Vid.mp4`,
-      label: "Merengue class energy",
-    },
   ],
   testimonialVideoEmbed: "https://www.youtube.com/embed/-q-yfv1YEI0",
 } as const
@@ -119,86 +109,88 @@ export function getPassesLeft(nowMs: number = Date.now()): number {
 }
 
 export const COPY = {
-  pageTitle: "Black Friday BOGO Month | Studio E Chicago",
+  pageTitle: "Black Friday: Pay for January, December Free | Studio E",
   metaDescription:
-    "Black Friday only: join Studio E’s Gold Plan for $124, get your next 28 days credited free. New members only. 20 passes. Friday Nov 27, 7 AM–7 PM Chicago time.",
-  offerName: "Black Friday BOGO Month",
-  stickyPrelaunch: "Black Friday BOGO opens Friday 7:00 AM · Countdown",
-  stickyLive: "Black Friday BOGO ends Friday 7:00 PM · Only",
-  stickyExpired: "This Black Friday BOGO offer has ended",
-  heroEyebrow: "Black Friday · New members only",
-  heroHeadline: "Black Friday: Get 2 Months of Studio E for the Price of 1",
+    "Start your New Year resolution early at Studio E. Pay for January Gold ($124), get unlimited classes all December free, then 8 classes/month in January. Completely new members only. 20 passes. Fri Nov 27, 7 AM–7 PM Chicago.",
+  offerName: "Black Friday New Year Resolution",
+  stickyPrelaunch: "Black Friday deal opens Friday 7:00 AM · Countdown",
+  stickyLive: "Black Friday deal ends Friday 7:00 PM · Only",
+  stickyExpired: "This Black Friday deal has ended",
+  heroEyebrow: "Black Friday · Completely new members only",
+  heroHeadline: "Start Your New Year Resolution Early",
   heroSubheadline:
-    "Start dancing, build confidence, and find your people in Chicago. Join the Gold Plan, pay for your first 28 days, and we’ll credit your next 28 days free.",
-  conceptLine: "Pay for 28 Days. Get Your Next 28 Days Free.",
-  primaryCta: "Claim the BOGO Gold Plan",
-  stickyCta: "Claim the BOGO Gold Plan",
+    "Pay for January and get all of December free. Unlimited classes in December, then roll into 8 classes per month in January — and your membership won’t renew until February 1, 2027.",
+  conceptLine: "Pay for January. Get all of December free.",
+  primaryCta: "Claim December Free + January Gold",
+  stickyCta: "Claim December Free + January Gold",
   prelaunchCta: "Opens Friday at 7:00 AM",
   expiredCta: "Offer ended Friday at 7:00 PM",
-  newMemberBanner: "NEW MEMBERS ONLY · One free 28-day credit per new member",
-  creditBanner: "Your next 28 days are credited 100% off — a studio credit, not cash value",
+  newMemberBanner:
+    "COMPLETELY NEW MEMBERS ONLY · Existing and past members are not eligible",
+  creditBanner:
+    "Unlimited classes in December free · January = 8 classes/month · No renewal until Feb 1, 2027",
   valueHeadline: "What’s included",
   howHeadline: "How it works",
   mediaHeadline: "The room you’ll train in",
-  mediaBody: "Raw Studio E class energy — street-style Latin dance, real people, real progress.",
+  mediaBody: "Studio E class energy — street-style Latin dance, real people, real progress.",
   proofHeadline: "Why dancers stay at Studio E",
   proofBody: "Google reviews from people who came for the dance and stayed for the community.",
   faqHeadline: "FAQ",
-  urgencyHeadline: "Only 20 BOGO passes · 12 hours only",
+  urgencyHeadline: "Only 20 passes · 12 hours only",
   urgencyBody:
     "This offer launches Friday, November 27 at 7:00 AM and disappears at 7:00 PM Chicago time. When the 20 passes are gone — or the clock hits 7 PM — the link stops.",
-  checkoutHeadline: "Claim your BOGO Gold Plan",
-  checkoutHelper: `Gold Plan $${PRICING.goldRate} for your first 28 days · Next 28 days credited free · Then $${PRICING.goldRate} ${PRICING.billingLabel}`,
+  checkoutHeadline: "Claim your New Year resolution deal",
+  checkoutHelper: `Pay $${PRICING.goldRate} for January Gold · Unlimited December free · No renewal until ${PRICING.renewalLabel}`,
   checkoutFallback: "Open checkout in a new tab",
-  finalHeadline: "Pay for 28 days. Get your next 28 days free.",
-  finalBody: `New members only. Gold Plan $${PRICING.goldRate}. One BOGO credit. Must purchase on this page before Friday 7:00 PM.`,
+  finalHeadline: "Pay for January. Get all of December free.",
+  finalBody: `Completely new members only. Gold Plan $${PRICING.goldRate}. Unlimited December + 8 classes/month in January. Must purchase on this page before Friday 7:00 PM.`,
   accessNote:
-    "Membership starts immediately — you’ll have access through January 22. Text us if you need to delay your start date (up to 30 days from purchase).",
+    "December is unlimited classes. In January you roll into Gold’s 8 classes per month. Your membership does not renew until February 1, 2027 — then every 28 days. Message us before then to cancel.",
   countdownToLaunch: "Opens in",
   countdownToExpire: "Ends in",
-  offerEnded: "This Black Friday BOGO offer ended at 7:00 PM on Friday, November 27.",
+  offerEnded: "This Black Friday deal ended at 7:00 PM on Friday, November 27.",
   offerNotOpen: "Checkout opens Friday, November 27 at 7:00 AM Chicago time.",
 } as const
 
 export const VALUE_STACK = [
   {
-    title: "28 days of Gold Plan access",
-    body: `8 classes every 4 weeks, member events, happy hour social, 1:1 weekly support, and 1 guest pass — at the locked-in $${PRICING.goldRate} rate.`,
+    title: "All of December — unlimited classes, free",
+    body: "Start your resolution early. Dance as much as you want at Studio E through December.",
   },
   {
-    title: "Next 28 days credited free",
-    body: "Studio E automatically credits your following 28-day cycle at 100% off. It’s a credit, not cash value.",
+    title: "January — Gold Plan, 8 classes per month",
+    body: `You pay $${PRICING.goldRate} for January and roll into the Gold Plan’s 8 classes every 4 weeks.`,
   },
   {
-    title: "Street-style Latin dance instruction",
-    body: "Salsa, Bachata, and more — taught for the social floor, not a stage routine.",
+    title: "No renewal until February 1, 2027",
+    body: "Your membership will not renew until February 1, 2027. After that it renews every 28 days.",
   },
   {
-    title: "Community and social dance experience",
-    body: "Build confidence and find your people in Humboldt Park on Paseo Boricua.",
+    title: "Cancel with a message",
+    body: "To cancel, send us a message before February 1, 2027. No complicated cancellation terms.",
   },
   {
-    title: "Beginner-friendly environment",
-    body: "No partner required. New dancers are welcome — show up ready to learn.",
+    title: "Street-style Latin dance + community",
+    body: "Salsa, Bachata, and more — beginner-friendly, no partner required, on Paseo Boricua.",
   },
   {
-    title: "English and Spanish support",
-    body: "Where applicable, instructors and community support help you feel at home either way.",
+    title: "Completely new members only",
+    body: "Existing members and past members are not eligible. This deal is for people who have never been Studio E members.",
   },
 ] as const
 
 export const STEPS = [
   {
     title: "Purchase",
-    body: `Claim the BOGO Gold Plan on this page for $${PRICING.goldRate}. New members only — one promotion per person.`,
+    body: `Claim this deal on this page for $${PRICING.goldRate}. Completely new members only — existing and past members are not eligible.`,
   },
   {
-    title: "Start your first 28 days",
-    body: "Access starts immediately (through January 22 if you begin now). Text us to delay your start up to 30 days from purchase.",
+    title: "Dance unlimited in December",
+    body: "Your December access is free and unlimited. Show up, take classes, build the habit before the new year.",
   },
   {
-    title: "Receive your free 28-day credit",
-    body: "Studio E automatically credits your next 28-day cycle at 100% off. After that, Gold renews at $124 every 4 weeks unless you cancel before renewal.",
+    title: "January Gold, then decide by Feb 1",
+    body: "In January you get 8 classes per month on Gold. Membership does not renew until February 1, 2027. Message us before then to cancel; otherwise it renews every 28 days.",
   },
 ] as const
 
@@ -252,22 +244,27 @@ export const FAQS = [
   {
     question: "Who qualifies?",
     answer:
-      "New Studio E members only. One Black Friday BOGO promotion per new member. Existing members are not eligible.",
+      "Completely new Studio E members only. Existing members and past members are not eligible for this deal.",
   },
   {
     question: "What exactly is free?",
     answer:
-      "Your next 28-day Gold Plan cycle is credited at 100% off. The free month is a Studio E credit, not cash value, and it is not transferable.",
+      "All of December — unlimited Studio E classes — is included free when you pay for January Gold on this page.",
   },
   {
-    question: "When does the credit apply?",
+    question: "What do I get in January?",
     answer:
-      "After you purchase, you pay for your first 28-day cycle. Studio E automatically applies the 100% credit to the following 28-day cycle.",
+      "You roll into the Gold Plan: 8 classes per month. You pay $124 for January as part of this deal.",
   },
   {
-    question: "What happens after the free month?",
+    question: "When does my membership renew?",
     answer:
-      "Your Gold Plan renews after the second 28-day duration is complete at $124 every 4 weeks. If you need to cancel, send us a message before the membership renews.",
+      "It will not renew until February 1, 2027. After that, it renews every 28 days at the Gold Plan rate unless you cancel.",
+  },
+  {
+    question: "How do I cancel?",
+    answer:
+      "Send us a message before February 1, 2027. That’s all you need to do. We do not refund purchases after they are made.",
   },
   {
     question: "Do I need dance experience?",
@@ -275,18 +272,8 @@ export const FAQS = [
       "No. Studio E is beginner-friendly. Come ready to learn — no partner required.",
   },
   {
-    question: "Can I cancel?",
-    answer:
-      "Yes. There are no cancellation fees. Send us a message before your membership renews. We do not refund purchases after they are made.",
-  },
-  {
     question: "Can I combine this with another offer?",
-    answer: `This offer is already combined with our initial first-class discount — Gold Plan is normally $${PRICING.goldRegular} per month; you lock in $${PRICING.goldRate} for life and get an additional free month. It cannot be combined with any other promotions.`,
-  },
-  {
-    question: "When does my membership start?",
-    answer:
-      "It starts immediately. If you begin now, you’ll have access through January 22. You can text us to delay the start date up to 30 days from the date of purchase.",
+    answer: `This deal already includes the locked-in first-class Gold rate (normally $${PRICING.goldRegular}; you pay $${PRICING.goldRate} for January) plus unlimited December free. It cannot be combined with any other promotions.`,
   },
   {
     question: "When does this Black Friday offer end?",
@@ -296,13 +283,14 @@ export const FAQS = [
 ] as const
 
 export const CONFIRMATION = {
-  pageTitle: "BOGO Confirmed | Studio E Black Friday",
-  headline: "You’re in — Black Friday BOGO confirmed",
-  body: `Thanks for joining Studio E on the Gold Plan. You paid for your first 28 days ($${PRICING.goldRate}). Your next 28-day cycle will be credited 100% off automatically — that’s your free month (studio credit, not cash value).`,
+  pageTitle: "Deal Confirmed | Studio E Black Friday",
+  headline: "You’re in — December free + January Gold confirmed",
+  body: `Thanks for starting your New Year resolution early at Studio E. You paid $${PRICING.goldRate} for January Gold. All of December is unlimited classes free. In January you get 8 classes per month. Your membership will not renew until February 1, 2027.`,
   nextSteps: [
     "Watch for your checkout confirmation email/receipt.",
-    "Access starts immediately (through January 22 if you begin now), or text us to delay up to 30 days from purchase.",
-    "After your free credited month, Gold renews at $124 every 4 weeks unless you message us to cancel before renewal.",
+    "Dance unlimited in December — show up and take classes.",
+    "In January you’ll be on Gold (8 classes/month).",
+    "Message us before February 1, 2027 if you want to cancel; otherwise membership renews every 28 days starting then.",
     "Questions? Email studioelatindance@gmail.com or call (816) 419-6279.",
   ],
   staffNote: `Staff tag: ${STAFF_PROMO_TAG}`,

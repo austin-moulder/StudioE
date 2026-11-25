@@ -20,7 +20,7 @@ declare global {
   }
 }
 
-const REDEMPTION_KEY = "studioe_bf_bogo_redemption_v1"
+const REDEMPTION_KEY = "studioe_bf_ny_resolution_redemption_v1"
 
 export default function BlackFridayConfirmationPage() {
   useEffect(() => {
@@ -31,7 +31,7 @@ export default function BlackFridayConfirmationPage() {
       content_category: "membership_promo",
       value: PRICING.goldRate,
       currency: "USD",
-      promo: "black_friday_bogo",
+      promo: "black_friday_ny_resolution",
       tag: STAFF_PROMO_TAG,
     })
     window.dataLayer.push({
@@ -44,7 +44,7 @@ export default function BlackFridayConfirmationPage() {
         value: PRICING.goldRate,
         currency: "USD",
         content_name: COPY.offerName,
-        content_ids: ["black_friday_bogo_gold"],
+        content_ids: ["black_friday_ny_resolution_gold"],
       })
       window.fbq("trackCustom", "BF_PromoRedemption", {
         tag: STAFF_PROMO_TAG,
@@ -56,7 +56,7 @@ export default function BlackFridayConfirmationPage() {
         JSON.stringify({
           tag: STAFF_PROMO_TAG,
           redeemedAt: new Date().toISOString(),
-          offer: "black_friday_bogo_month",
+          offer: "pay_january_december_free",
         })
       )
     } catch {
@@ -76,7 +76,7 @@ export default function BlackFridayConfirmationPage() {
         <div className="mt-8 rounded-3xl border border-[#FFD166]/30 bg-[#121018] px-6 py-10 text-center shadow-[0_20px_50px_rgba(0,0,0,0.4)]">
           <CheckCircle2 className="mx-auto h-12 w-12 text-[#FFD166]" aria-hidden />
           <p className="mt-4 font-montserrat text-[11px] font-bold uppercase tracking-[0.22em] text-[#FF7A5A]">
-            Black Friday BOGO
+            Black Friday · New Year Resolution
           </p>
           <h1 className="mt-2 font-montserrat text-2xl font-black tracking-tight sm:text-3xl">
             {CONFIRMATION.headline}
@@ -87,11 +87,11 @@ export default function BlackFridayConfirmationPage() {
 
           <div className="mt-6 rounded-2xl border border-[#FF3366]/35 bg-[#FF3366]/10 px-4 py-3">
             <p className="font-montserrat text-xs font-black uppercase tracking-[0.16em] text-[#FFD166]">
-              Free 28-day credit
+              December unlimited · free
             </p>
             <p className="mt-1 text-sm text-white/85">
-              Your next Gold Plan cycle is credited at 100% off automatically. This is a studio
-              credit, not cash value.
+              Dance unlimited in December. January is Gold (8 classes/month). No renewal until
+              February 1, 2027 — message us before then to cancel.
             </p>
           </div>
 

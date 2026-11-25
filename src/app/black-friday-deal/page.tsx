@@ -17,7 +17,7 @@ export const metadata: Metadata = {
         url: ASSETS.hero,
         width: 1200,
         height: 800,
-        alt: "Studio E Black Friday BOGO Month — 2 months for the price of 1",
+        alt: "Studio E Black Friday — pay for January, get December free",
       },
     ],
   },
@@ -53,10 +53,11 @@ export default function BlackFridayDealPage() {
       </noscript>
       <BlackFridayDealClient />
       <p className="sr-only">
-        {COPY.offerName} at {VENUE.name}, {VENUE.addressLine}, {VENUE.cityLine}. Gold Plan $
-        {PRICING.goldRate} for the first 28 days with the next 28 days credited free. New members
-        only. Launches Friday November 27 2026 at 7 AM Chicago time. Ends 7 PM the same day. 20
-        passes only.
+        {COPY.offerName} at {VENUE.name}, {VENUE.addressLine}, {VENUE.cityLine}. Pay ${PRICING.goldRate}{" "}
+        for January Gold and get unlimited classes all of December free, then 8 classes per month in
+        January. Membership does not renew until February 1, 2027. Completely new members only —
+        existing and past members are not eligible. Launches Friday November 27 2026 at 7 AM Chicago
+        time. Ends 7 PM the same day. 20 passes only.
       </p>
     </>
   )

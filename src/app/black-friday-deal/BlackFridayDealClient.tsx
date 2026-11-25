@@ -114,10 +114,10 @@ export default function BlackFridayDealClient() {
       content_category: "membership_promo",
       value: PRICING.goldRate,
       currency: "USD",
-      content_ids: ["black_friday_bogo_gold"],
+      content_ids: ["black_friday_ny_resolution_gold"],
     })
     track("BF_PromoView", {
-      promo: "black_friday_bogo",
+      promo: "black_friday_ny_resolution",
       tag: CHECKOUT_PROMO_PARAMS.tag,
     })
 
@@ -179,7 +179,7 @@ export default function BlackFridayDealClient() {
         value: PRICING.goldRate,
         currency: "USD",
         placement,
-        promo: "black_friday_bogo",
+        promo: "black_friday_ny_resolution",
         tag: CHECKOUT_PROMO_PARAMS.tag,
       })
       track("BF_CheckoutStart", {
@@ -273,22 +273,22 @@ export default function BlackFridayDealClient() {
 
           <div className="mx-auto mt-7 max-w-sm rounded-2xl border border-[#FFD166]/35 bg-black/45 px-5 py-5 text-center">
             <p className="font-montserrat text-[10px] font-bold uppercase tracking-[0.2em] text-[#FFD166]">
-              Gold Plan · First-class rate
+              Pay for January · December free
             </p>
             <p className="mt-1 font-montserrat text-2xl font-bold text-white/40 line-through">
               ${PRICING.goldRegular}
             </p>
             <p className="font-montserrat text-5xl font-black text-white">
               ${PRICING.goldRate}
-              <span className="text-base font-bold text-white/70"> / first 28 days</span>
+              <span className="text-base font-bold text-white/70"> / January Gold</span>
             </p>
             <p className="mt-2 text-sm font-semibold text-[#FFD166]">
-              + next 28 days credited free
+              + unlimited December free
             </p>
             <p className="mt-3 text-xs leading-relaxed text-white/65">{COPY.accessNote}</p>
             {passesLeft != null && phase !== "expired" ? (
               <p className="mt-3 font-montserrat text-sm font-black text-[#FF7A5A]" aria-live="polite">
-                {passesLeft} of 20 BOGO passes left
+                {passesLeft} of 20 passes left
               </p>
             ) : null}
           </div>
@@ -403,25 +403,7 @@ export default function BlackFridayDealClient() {
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-center text-base text-white/70">{COPY.mediaBody}</p>
 
-          <div className="mt-10 grid gap-4 md:grid-cols-2">
-            {ASSETS.videos.map((video) => (
-              <div
-                key={video.src}
-                className="overflow-hidden rounded-2xl border border-white/10 bg-black"
-              >
-                <video
-                  className="aspect-[9/16] max-h-[420px] w-full object-cover md:aspect-video md:max-h-none"
-                  src={video.src}
-                  controls
-                  playsInline
-                  preload="metadata"
-                  aria-label={video.label}
-                />
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3">
+          <div className="mt-10 grid grid-cols-2 gap-2 sm:grid-cols-3">
             {ASSETS.gallery.map((photo, i) => (
               <div key={photo.src} className="relative aspect-[4/5] overflow-hidden rounded-xl bg-stone-900">
                 <Image
@@ -639,8 +621,8 @@ export default function BlackFridayDealClient() {
               {COPY.newMemberBanner}
             </p>
             <p className="mx-auto mt-2 max-w-md text-center text-xs text-white/55">
-              After purchase you&apos;ll see confirmation of your free 28-day credit. Staff tag:{" "}
-              {CONFIRMATION.staffNote.replace("Staff tag: ", "")}
+              After purchase you&apos;ll see confirmation of unlimited December + January Gold. Staff
+              tag: {CONFIRMATION.staffNote.replace("Staff tag: ", "")}
             </p>
 
             <div className="mt-5">
@@ -670,7 +652,7 @@ export default function BlackFridayDealClient() {
               {checkoutSrc && iframeReady ? (
                 <iframe
                   src={checkoutSrc}
-                  title="Black Friday BOGO Gold Plan checkout"
+                  title="Black Friday New Year Resolution Gold Plan checkout"
                   className="block min-h-[820px] w-full border-0 bg-white"
                   loading="eager"
                   allow="payment *"
@@ -695,9 +677,9 @@ export default function BlackFridayDealClient() {
             <p className="mt-4 text-center text-xs text-stone-400">
               After checkout, open{" "}
               <Link href="/black-friday-deal/confirmation" className="underline text-[#FFD166]">
-                your BOGO confirmation
+                your deal confirmation
               </Link>{" "}
-              for credit details.
+              for December + January details.
             </p>
           </div>
         </section>
@@ -752,8 +734,9 @@ export default function BlackFridayDealClient() {
           </Link>
         </nav>
         <p className="mt-4 text-[10px] text-white/40">
-          Black Friday BOGO Month · New members only · One free 28-day credit · Must purchase on this
-          page · Not combinable with other offers
+          Black Friday New Year Resolution · Completely new members only (existing and past members
+          ineligible) · Pay for January, December unlimited free · No renewal until Feb 1, 2027 ·
+          Must purchase on this page · Not combinable with other offers
         </p>
       </footer>
 

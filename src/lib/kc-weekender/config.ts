@@ -34,26 +34,18 @@ export const PRICING = {
   savings: 15,
 } as const
 
-/** Spots theater: start at 34 of 40, trickle to 2 by event day. */
+/** Spots theater: hold at 9 of 40 until the event day passes. */
 export const CAPACITY = {
   total: 40,
-  startLeft: 34,
-  endLeft: 2,
-  /** When the countdown from 34 begins (America/Chicago). */
-  trickleStartMs: Date.parse("2026-11-09T00:00:00-06:00"),
+  heldLeft: 9,
+  /** Midnight America/Chicago after Saturday, November 28. */
+  dayPassesMs: Date.parse("2026-11-29T00:00:00-06:00"),
 } as const
 
-/**
- * Spots remaining decline linearly from startLeft → endLeft between
- * trickleStartMs and EVENT.startMs.
- */
+/** Spots remain at 9 until the event day ends, then 0. */
 export function getKcSpotsLeft(nowMs: number = Date.now()): number {
-  const { startLeft, endLeft, trickleStartMs } = CAPACITY
-  const endMs = EVENT.startMs
-  if (nowMs <= trickleStartMs) return startLeft
-  if (nowMs >= endMs) return endLeft
-  const progress = (nowMs - trickleStartMs) / (endMs - trickleStartMs)
-  return Math.max(endLeft, Math.round(startLeft - progress * (startLeft - endLeft)))
+  if (nowMs >= CAPACITY.dayPassesMs) return 0
+  return CAPACITY.heldLeft
 }
 
 const VIBES =
