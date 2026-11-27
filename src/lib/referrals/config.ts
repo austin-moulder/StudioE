@@ -84,6 +84,7 @@ export const QUALIFICATION_RULES = [
   "The referred member must stay a paid member for 29 days. The referral qualifies on the first day of their second month with Studio E.",
   "Rewards are paid in cash after Studio E verifies the referral.",
   "One referred person can count toward one referring member only.",
+  "Referral bonuses are not eligible when combined with other referral incentives, such as the Studio E Black Card.",
   "Studio E may reject duplicate, fraudulent, or unclear referrals.",
 ] as const
 
@@ -131,6 +132,11 @@ export const REFERRAL_FAQS = [
     question: "Which memberships qualify?",
     answer:
       "Paid Bronze Plan, Gold Plan, or 28-Day Challenge memberships. Free classes, guest passes, unpaid trials, and merchandise purchases do not qualify.",
+  },
+  {
+    question: "Can I combine this with other referral incentives?",
+    answer:
+      "No. Referral bonuses are not eligible when combined with other referral incentives, such as the Studio E Black Card.",
   },
 ] as const
 
