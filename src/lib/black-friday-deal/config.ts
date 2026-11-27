@@ -83,7 +83,18 @@ export const ASSETS = {
     { src: `${VIBES}/DSC05316.jpg`, alt: "Partnerwork practice at Studio E" },
     { src: `${VIBES}/IMG_1101.JPG`, alt: "Instructor leading a Studio E class" },
   ],
+  schedule:
+    "https://rnlubphxootnmsurnuvr.supabase.co/storage/v1/object/public/assetsv1/Popups/Schedule_Jan27.png",
+  scheduleAlt: "Studio E class schedule",
   testimonialVideoEmbed: "https://www.youtube.com/embed/-q-yfv1YEI0",
+} as const
+
+/** Soft schedule note — Saturday weekend-warrior block not shown on the flyer. */
+export const SCHEDULE_NOTE = {
+  headline: "Class schedule",
+  body: "A look at the weekly Studio E lineup you’ll use with this membership.",
+  saturdayNote:
+    "Saturdays also include weekend-warrior programming not shown on the schedule image: Yoga 10 AM, Pilates 11 AM, Salsa 11 AM, and Bachata 12 PM.",
 } as const
 
 export type OfferPhase = "prelaunch" | "live" | "expired"

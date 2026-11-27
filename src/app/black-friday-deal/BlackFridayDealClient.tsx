@@ -20,6 +20,7 @@ import {
   FAQS,
   LAUNCH_MS,
   PRICING,
+  SCHEDULE_NOTE,
   SOCIAL,
   STEPS,
   TESTIMONIALS,
@@ -389,7 +390,39 @@ export default function BlackFridayDealClient() {
         </div>
       </section>
 
-      {/* Media — class footage + photos */}
+      {/* Schedule — soft supporting detail */}
+      <section
+        className="border-y border-white/10 px-4 py-10 sm:px-6 sm:py-12"
+        aria-labelledby="schedule-heading"
+      >
+        <div className="mx-auto max-w-md">
+          <h2
+            id="schedule-heading"
+            className="text-center font-montserrat text-xl font-bold tracking-tight text-white/85 sm:text-2xl"
+          >
+            {SCHEDULE_NOTE.headline}
+          </h2>
+          <p className="mx-auto mt-2 max-w-sm text-center text-sm text-white/55">
+            {SCHEDULE_NOTE.body}
+          </p>
+          <div className="mt-6 overflow-hidden rounded-xl border border-white/10 bg-white/95">
+            <Image
+              src={ASSETS.schedule}
+              alt={ASSETS.scheduleAlt}
+              width={1080}
+              height={1350}
+              className="h-auto w-full"
+              sizes="(max-width: 640px) 100vw, 28rem"
+              loading="lazy"
+            />
+          </div>
+          <p className="mx-auto mt-4 max-w-sm text-center text-xs leading-relaxed text-white/45">
+            {SCHEDULE_NOTE.saturdayNote}
+          </p>
+        </div>
+      </section>
+
+      {/* Media — class photos */}
       <section
         className="border-y border-white/10 bg-[#121018] px-4 py-14 sm:px-6"
         aria-labelledby="media-heading"
