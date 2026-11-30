@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { useEffect, useState } from "react"
 import Script from "next/script"
 import {
@@ -18,6 +19,78 @@ const FORM_ID = "GxAgj06fJQPDRveEtOwz"
 const FORM_IFRAME_ID = `inline-${FORM_ID}`
 
 const PRIMARY_CTA = "Apply for the 4-Week Instructor Lab"
+
+const VIBES =
+  "https://rnlubphxootnmsurnuvr.supabase.co/storage/v1/object/public/assetsv1/Vibes" as const
+
+const PHOTOS = [
+  {
+    src: `${VIBES}/Wide_group.jpg`,
+    alt: "Studio E group class on the dance floor",
+  },
+  {
+    src: `${VIBES}/DSC05366.jpg`,
+    alt: "High-energy Latin dance instruction at Studio E",
+  },
+  {
+    src: `${VIBES}/DSC05448.jpg`,
+    alt: "Dancers smiling and connecting at Studio E",
+  },
+  {
+    src: `${VIBES}/IMG_1101.JPG`,
+    alt: "Instructor leading a Studio E class",
+  },
+  {
+    src: `${VIBES}/DSC05837.jpg`,
+    alt: "Class atmosphere at Studio E Chicago",
+  },
+  {
+    src: `${VIBES}/DSC05316.jpg`,
+    alt: "Partnerwork and teaching practice at Studio E",
+  },
+] as const
+
+const COHORT_1 = {
+  headline: "Cohort 1 results",
+  stats: [
+    { value: "30", label: "Applicants in cycle 1" },
+    { value: "5", label: "Instructors passed" },
+    { value: "5", label: "Actively teaching at Studio E" },
+  ],
+  testimonial: {
+    quote:
+      "I have never seen a program develop students so fast into seasoned instructors. I didn't realize I'd go from a non-social dancer into confidently teaching salsa, bachata, and cumbia in just a few weeks. It's thanks to the care of the team and the rigor of the Studio E Method. Now I've got a lifelong skill and a great side hustle that serves the community. I can't recommend this enough.",
+    attribution: "Cohort 1 graduate · Studio E instructor",
+  },
+} as const
+
+function PhotoStrip({
+  photos,
+  className = "",
+}: {
+  photos: readonly { src: string; alt: string }[]
+  className?: string
+}) {
+  return (
+    <div className={`grid grid-cols-3 gap-2 sm:gap-3 ${className}`}>
+      {photos.map((photo) => (
+        <div
+          key={photo.src}
+          className="relative aspect-[3/4] overflow-hidden rounded-xl bg-stone-900 sm:rounded-2xl"
+        >
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            fill
+            className="object-cover"
+            sizes="(max-width: 640px) 33vw, 280px"
+            loading="lazy"
+          />
+        </div>
+      ))}
+    </div>
+  )
+}
 
 type IFrameResizeWindow = Window & {
   iFrameResize?: (options: Record<string, unknown>, target: HTMLIFrameElement) => void
@@ -339,9 +412,55 @@ export default function InstructorLabClient() {
         </div>
       </section>
 
+      {/* Cohort 1 proof */}
+      <section
+        className="border-y border-white/10 bg-[#121018] px-4 py-12 sm:px-6 sm:py-14"
+        aria-labelledby="cohort-heading"
+      >
+        <div className="mx-auto max-w-3xl">
+          <p className="text-center font-montserrat text-[11px] font-bold uppercase tracking-[0.22em] text-[#FFD166]">
+            From the first cohort
+          </p>
+          <h2
+            id="cohort-heading"
+            className="mt-2 text-center font-montserrat text-2xl font-black tracking-tight sm:text-3xl"
+          >
+            {COHORT_1.headline}
+          </h2>
+          <div className="mt-8 grid grid-cols-3 gap-3">
+            {COHORT_1.stats.map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-2xl border border-white/10 bg-black/30 px-2 py-5 text-center sm:px-4"
+              >
+                <p className="font-montserrat text-3xl font-black text-[#FF7A5A] sm:text-4xl">
+                  {stat.value}
+                </p>
+                <p className="mt-2 text-[10px] font-semibold leading-snug text-white/65 sm:text-xs">
+                  {stat.label}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <blockquote className="mx-auto mt-10 max-w-2xl rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-6 sm:px-8 sm:py-8">
+            <p className="text-sm leading-relaxed text-white/90 sm:text-base">
+              &ldquo;{COHORT_1.testimonial.quote}&rdquo;
+            </p>
+            <footer className="mt-4 font-montserrat text-xs font-bold uppercase tracking-[0.14em] text-[#FFD166]">
+              — {COHORT_1.testimonial.attribution}
+            </footer>
+          </blockquote>
+
+          <div className="mt-10">
+            <PhotoStrip photos={PHOTOS.slice(0, 3)} />
+          </div>
+        </div>
+      </section>
+
       {/* 4. This is for you if */}
       <section
-        className="border-y border-white/10 bg-[#121018] px-4 py-14 sm:px-6"
+        className="px-4 py-14 sm:px-6"
         aria-labelledby="for-you-heading"
       >
         <div className="mx-auto max-w-3xl">
@@ -396,6 +515,9 @@ export default function InstructorLabClient() {
             Weekly schedule is finalized with the accepted cohort. Include your availability in the
             application.
           </p>
+          <div className="mt-10">
+            <PhotoStrip photos={PHOTOS.slice(3, 6)} />
+          </div>
         </div>
       </section>
 
@@ -462,9 +584,35 @@ export default function InstructorLabClient() {
         </div>
       </section>
 
+      {/* Visual break — teaching floor */}
+      <section className="border-y border-white/10 bg-[#121018] px-4 py-8 sm:px-6" aria-label="Studio E class photos">
+        <div className="mx-auto grid max-w-5xl gap-3 sm:grid-cols-2">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-stone-900">
+            <Image
+              src={PHOTOS[0].src}
+              alt={PHOTOS[0].alt}
+              fill
+              className="object-cover"
+              sizes="(max-width: 640px) 100vw, 50vw"
+              loading="lazy"
+            />
+          </div>
+          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-stone-900">
+            <Image
+              src={PHOTOS[1].src}
+              alt={PHOTOS[1].alt}
+              fill
+              className="object-cover"
+              sizes="(max-width: 640px) 100vw, 50vw"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
       {/* 8. Pathway */}
       <section
-        className="border-y border-white/10 bg-[#121018] px-4 py-14 sm:px-6"
+        className="px-4 py-14 sm:px-6"
         aria-labelledby="pathway-heading"
       >
         <div className="mx-auto max-w-3xl">
