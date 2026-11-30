@@ -6,13 +6,13 @@ import InstructorLabClient from "./InstructorLabClient"
 const META_PIXEL_ID = "1976276599649833"
 
 export const metadata: Metadata = {
-  title: "LDIC Program | Studio E Latin Dance Instructor Certification",
+  title: "4-Week Latin Dance Instructor Training in Chicago | Studio E",
   description:
-    "Studio E’s 8-week Latin Dance Instructor Certification (LDIC) Program in Humboldt Park, Chicago. Learn the Studio E method, teach real students, and earn your spot on the paid instructor team.",
+    "Apply for Studio E’s selective 4-Week Instructor Lab in Humboldt Park, Chicago. Train 3 hours per week in Salsa, Bachata, and Cumbia teaching — then be considered for the paid instructor team.",
   openGraph: {
-    title: "Studio E LDIC – Latin Dance Instructor Certification Program",
+    title: "4-Week Latin Dance Instructor Training in Chicago | Studio E",
     description:
-      "Turn your love for Salsa, Bachata, and Cumbia into a leadership role at Chicago’s fastest growing Latin dance studio.",
+      "Selective 4-week Instructor Lab for Salsa, Bachata, and Cumbia dancers. 3 hours per week, in person at Studio E. Apply for the pathway to the paid instructor team.",
     url: "https://www.joinstudioe.com/instructor-lab",
     type: "website",
   },
@@ -37,6 +37,7 @@ export default function InstructorLabPage() {
         `}
       </Script>
       <noscript>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           height="1"
           width="1"
@@ -46,6 +47,11 @@ export default function InstructorLabPage() {
         />
       </noscript>
       <InstructorLabClient />
+      <p className="sr-only">
+        Studio E 4-Week Instructor Lab in Chicago. Three hours per week for four weeks. Salsa,
+        Bachata, and Cumbia instructor pathway. Weekly schedule finalized with the accepted cohort.
+        Apply for the 4-Week Instructor Lab.
+      </p>
     </>
   )
 }
