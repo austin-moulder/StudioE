@@ -5,7 +5,7 @@ import Image from "next/image"
 import Link from "next/link"
 import Script from "next/script"
 import { Card, CardContent } from "@/components/ui/card"
-import { CheckCircle, Clock, Star } from "lucide-react"
+import { Clock, MapPin, Shirt, Star, Users, Sparkles, Car, Timer } from "lucide-react"
 import { getFeaturedTestimonials } from "@/lib/testimonials/testimonialUtils"
 import { Testimonial } from "@/types/testimonial"
 import useEmblaCarousel from 'embla-carousel-react'
@@ -17,6 +17,26 @@ const FORM_EMBED_SRC = "https://api.leadconnectorhq.com/widget/form/OU2vv09aDBS3
 const FORM_IFRAME_ID = "inline-OU2vv09aDBS3oIC9PB9j"
 const FIRST_CLASS_VIDEO =
   "https://rnlubphxootnmsurnuvr.supabase.co/storage/v1/object/public/assetsv1/Videos/Welcome_to_first_class.mp4"
+const HERO_IMAGE =
+  "https://rnlubphxootnmsurnuvr.supabase.co/storage/v1/object/public/assetsv1/Vibes/DSC05892.jpg"
+const CLASS_VALUE = 30
+const RESERVE_CTA = "Reserve My Free Class"
+
+const LOGISTICS = [
+  { icon: MapPin, label: "2657 W Division Street, Chicago" },
+  { icon: Timer, label: "Arrive 10 minutes early" },
+  { icon: Shirt, label: "Wear comfortable clothes" },
+  { icon: Users, label: "No partner required" },
+  { icon: Sparkles, label: "Beginner-friendly" },
+  { icon: Car, label: "Free parking on Washtenaw and Rockwell, and in the park" },
+] as const
+
+declare global {
+  interface Window {
+    dataLayer?: Record<string, unknown>[]
+  }
+}
+
 const VOUCHER_STORAGE_KEY = "studioe_founder_deal_vouchers"
 /** How long before a revisit can lower the voucher count (ms). */
 const VOUCHER_DECAY_MS = 6 * 60 * 60 * 1000
@@ -186,6 +206,19 @@ export default function FounderDealPage() {
     emblaApi && emblaApi.scrollTo(index);
   };
 
+  const goReserve = (placement: string) => {
+    if (typeof window !== "undefined") {
+      window.dataLayer = window.dataLayer || []
+      window.dataLayer.push({
+        event: "founder_deal_reserve_click",
+        placement,
+        class_value: CLASS_VALUE,
+        price_today: 0,
+      })
+    }
+    document.getElementById("reserve")?.scrollIntoView({ behavior: "smooth", block: "start" })
+  }
+
   const minutes = String(Math.floor(timeLeft / 60)).padStart(2, "0")
   const seconds = String(timeLeft % 60).padStart(2, "0")
 
@@ -201,63 +234,126 @@ export default function FounderDealPage() {
   return (
     <div className="min-h-screen bg-white">
       <GoogleTag />
-      <div className="max-w-4xl mx-auto px-6 py-16">
+      <div className="max-w-5xl mx-auto px-6 py-12 md:py-16">
         
-        {/* Thank You Section */}
-        <div className="text-center mb-16">
-          <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
-            <CheckCircle className="w-10 h-10 text-green-600" />
+        {/* Hero */}
+        <div className="text-center mb-10">
+          <div className="relative mx-auto mb-8 aspect-[3/2] w-full max-w-2xl overflow-hidden rounded-2xl shadow-lg">
+            <Image
+              src={HERO_IMAGE}
+              alt="A group of Studio E students celebrating together after class"
+              fill
+              priority
+              sizes="(max-width: 672px) 100vw, 672px"
+              className="object-cover"
+            />
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 break-words">
-            Thank you for investing in yourself
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-5 break-words">
+            Reserve Your $30 First Dance Class{" "}
+            <span className="text-[#FF3366]">Free</span>
           </h1>
           <div className="max-w-2xl mx-auto">
             <p className="text-lg text-gray-700 leading-relaxed break-words">
-              Your class is waiting for you at our studio at <span className="font-semibold">2657 W Division Street</span>. This free offer must be redeemed by <span className="font-semibold text-[#FF3366]">{deadlineFormatted}</span>.
+              Learn beginner-friendly Salsa, Bachata, or Cumbia in a welcoming Chicago community.
+              No experience or partner required.
+            </p>
+            <p className="mt-3 text-base text-gray-600 leading-relaxed break-words">
+              Your first class is free when you reserve your spot by the deadline.
+              <span className="block mt-1 text-sm">
+                Reserve by:{" "}
+                <span className="font-semibold text-[#FF3366]">{deadlineFormatted}</span>
+              </span>
+            </p>
+          </div>
+
+          {/* Concrete value */}
+          <div
+            className="mx-auto mt-8 max-w-sm rounded-2xl border border-[#FF3366]/30 bg-[#FFF5F7] px-6 py-5"
+            aria-label={`$${CLASS_VALUE} class value, today $0`}
+          >
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538]">
+              ${CLASS_VALUE} class value
+            </p>
+            <div className="mt-2 flex items-baseline justify-center gap-3">
+              <span className="text-3xl font-bold text-gray-400 line-through" aria-hidden>
+                ${CLASS_VALUE}
+              </span>
+              <span className="text-3xl md:text-4xl font-black text-[#FF3366]">Today: $0</span>
+            </div>
+          </div>
+
+          <div className="mx-auto mt-6 max-w-md">
+            <button
+              type="button"
+              onClick={() => goReserve("hero")}
+              className="inline-flex w-full items-center justify-center rounded-2xl bg-[#FF3366] px-6 py-4 text-center text-base font-black uppercase tracking-wide text-white shadow-lg shadow-[#FF3366]/30 transition hover:bg-[#E02D5A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF3366] focus-visible:ring-offset-2 md:text-lg"
+            >
+              {RESERVE_CTA}
+            </button>
+            <p className="mt-3 text-xs leading-relaxed text-gray-500 break-words">
+              I understand this is a reserved class spot, and I&apos;ll cancel or reschedule at
+              least 24 hours ahead if needed.
             </p>
           </div>
         </div>
 
-        {/* Welcome / first-class logistics video */}
-        <div className="mb-16">
-          <h2 className="mb-6 text-center text-2xl font-bold text-gray-900 md:text-3xl">
-            Your journey starts here
-          </h2>
-          <OfferVideo
-            src={FIRST_CLASS_VIDEO}
-            poster={SHARED_VIDEO_POSTER}
-            title="Welcome to your first Studio E class"
-          />
-        </div>
+        {/* Scheduler + logistics */}
+        <div id="reserve" className="mb-16 scroll-mt-6">
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+            <div className="order-2 lg:order-1">
+              <div className="founder-deal-form overflow-visible rounded-2xl border border-gray-200 bg-white shadow-md">
+                <iframe
+                  src={FORM_EMBED_SRC}
+                  id={FORM_IFRAME_ID}
+                  title="Reserve your free first class"
+                  data-layout="{'id':'INLINE'}"
+                  data-trigger-type="alwaysShow"
+                  data-trigger-value=""
+                  data-activation-type="alwaysActivated"
+                  data-activation-value=""
+                  data-deactivation-type="neverDeactivate"
+                  data-deactivation-value=""
+                  data-form-name="Founder-Deal-Page"
+                  data-height="863"
+                  data-layout-iframe-id={FORM_IFRAME_ID}
+                  data-form-id="OU2vv09aDBS3oIC9PB9j"
+                  className="block w-full min-h-[520px] border-0"
+                  style={{ width: "100%", height: "100%", border: "none", borderRadius: "8px" }}
+                />
+              </div>
+              <Script
+                src="https://link.msgsndr.com/js/form_embed.js"
+                strategy="afterInteractive"
+                onLoad={initFormEmbed}
+              />
+              <p className="mt-3 text-center text-xs leading-relaxed text-gray-500">
+                I understand this is a reserved class spot, and I&apos;ll cancel or reschedule at
+                least 24 hours ahead if needed.
+              </p>
+            </div>
 
-        {/* Embedded claim form */}
-        <div className="mb-16">
-          <div className="founder-deal-form overflow-visible rounded-2xl border border-gray-200 bg-white shadow-md">
-            <iframe
-              src={FORM_EMBED_SRC}
-              id={FORM_IFRAME_ID}
-              title="Founder-Deal-Page"
-              data-layout="{'id':'INLINE'}"
-              data-trigger-type="alwaysShow"
-              data-trigger-value=""
-              data-activation-type="alwaysActivated"
-              data-activation-value=""
-              data-deactivation-type="neverDeactivate"
-              data-deactivation-value=""
-              data-form-name="Founder-Deal-Page"
-              data-height="863"
-              data-layout-iframe-id={FORM_IFRAME_ID}
-              data-form-id="OU2vv09aDBS3oIC9PB9j"
-              className="block w-full min-h-[520px] border-0"
-              style={{ width: "100%", height: "100%", border: "none", borderRadius: "8px" }}
-            />
+            <aside
+              className="order-1 rounded-2xl border border-gray-200 bg-[#FAF8F6] p-5 lg:order-2 lg:sticky lg:top-6"
+              aria-labelledby="logistics-heading"
+            >
+              <h2
+                id="logistics-heading"
+                className="text-lg font-bold text-gray-900"
+              >
+                Before you come
+              </h2>
+              <ul className="mt-4 space-y-3">
+                {LOGISTICS.map(({ icon: Icon, label }) => (
+                  <li key={label} className="flex items-start gap-3 text-sm text-gray-700">
+                    <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[#FF3366]" aria-hidden />
+                    <span>{label}</span>
+                  </li>
+                ))}
+              </ul>
+            </aside>
           </div>
-          <Script
-            src="https://link.msgsndr.com/js/form_embed.js"
-            strategy="afterInteractive"
-            onLoad={initFormEmbed}
-          />
-          <p className="mt-4 text-center text-sm text-gray-600">
+
+          <p className="mt-6 text-center text-sm text-gray-600">
             Can only make weekends?{" "}
             <Link
               href="/weekend-salsa-bachata"
@@ -266,6 +362,18 @@ export default function FounderDealPage() {
               Click here for our Saturday classes →
             </Link>
           </p>
+        </div>
+
+        {/* Welcome / first-class logistics video */}
+        <div className="mb-16 mx-auto max-w-4xl">
+          <h2 className="mb-6 text-center text-2xl font-bold text-gray-900 md:text-3xl">
+            Your journey starts here
+          </h2>
+          <OfferVideo
+            src={FIRST_CLASS_VIDEO}
+            poster={SHARED_VIDEO_POSTER}
+            title="Welcome to your first Studio E class"
+          />
         </div>
 
         {/* Urgency Section */}
