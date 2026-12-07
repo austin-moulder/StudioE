@@ -148,7 +148,7 @@ const weeks = [
 const steps = [
   {
     title: "Attend the free workshop",
-    body: "Start with Build a Business in 90 Minutes—Sunday, November 22nd at 3:00 PM at Studio E.",
+    body: "Start with the free Business Growth Lab—Tuesday, December 15th at 6:00 PM at WEPA Mercado.",
   },
   {
     title: "Apply",
@@ -172,7 +172,7 @@ const faqs = [
   {
     question: "What’s the first step?",
     answer:
-      "Attend the free “Build a Business in 90 Minutes” workshop at Studio E on Sunday, November 22nd at 3:00 PM. That’s how you get a clear look at the accelerator before you commit.",
+      "Attend the free Business Growth Lab at WEPA Mercado on Tuesday, December 15th at 6:00 PM. That’s how you get a clear look at the accelerator before you commit.",
   },
   {
     question: "Is there a cost to join?",
@@ -305,7 +305,7 @@ export default function CareerAcceleratorClient() {
           <p className="mt-5 text-sm text-white/70">
             First step:{" "}
             <Link href="/business-workshop" className="font-semibold text-white underline-offset-2 hover:underline">
-              free Build a Business in 90 Minutes workshop
+              free Business Growth Lab workshop
             </Link>
           </p>
         </div>

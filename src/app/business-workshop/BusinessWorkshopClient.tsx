@@ -108,8 +108,8 @@ const BENEFITS = [
 
 const HOW_IT_WORKS = [
   { title: "Reserve", body: "Claim your free spot online." },
-  { title: "Attend", body: `${EVENT.dateLabel} · ${EVENT.timeLabel} at Studio E.` },
-  { title: "Leave with the playbook", body: "Offer, proof, marketing, and sales—in 90 minutes." },
+  { title: "Attend", body: `${EVENT.dateLabel} · ${EVENT.timeLabel} at ${EVENT.venueName}.` },
+  { title: "Leave with the playbook", body: "Offer, proof, marketing, and sales—in 60 minutes." },
   {
     title: "Explore the Accelerator",
     body: "If you want 8 weeks of live projects, continue to the Career Accelerator.",
@@ -218,14 +218,14 @@ export default function BusinessWorkshopClient() {
         <div className="relative z-10 mx-auto grid max-w-6xl gap-8 px-5 py-12 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-16">
           <div>
             <p className="font-montserrat text-xs font-semibold uppercase tracking-[0.2em] text-[#FF7A5A]">
-              Free workshop · Cap of {SPOTS_CAPACITY}
+              Free {EVENT.durationLabel} · Cap of {SPOTS_CAPACITY}
             </p>
             <h1 className="mt-3 font-montserrat text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl">
-              Build a Business in 90 Minutes
+              {EVENT.name}
             </h1>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
-              A free, practical workshop for turning an idea, skill, or existing business into a
-              clearer path to revenue.
+              {EVENT.tagline}. A free, practical workshop for turning an idea, skill, or existing
+              business into a clearer path to revenue.
             </p>
 
             <ul className="mt-6 space-y-2 text-sm text-white/85">
@@ -302,7 +302,7 @@ export default function BusinessWorkshopClient() {
       >
         <div className="mx-auto max-w-5xl">
           <p className="font-montserrat text-xs font-semibold uppercase tracking-[0.2em] text-[#FF7A5A]">
-            In 90 minutes
+            In 60 minutes
           </p>
           <h2 className="mt-2 font-montserrat text-3xl font-black tracking-tight sm:text-4xl">
             What you’ll leave with
@@ -510,7 +510,7 @@ export default function BusinessWorkshopClient() {
               data-height="560"
               data-layout-iframe-id={FORM_IFRAME_ID}
               data-form-id={RSVP_FORM.id}
-              title="Reserve your free Build a Business in 90 Minutes spot"
+              title={`Reserve your free ${EVENT.name} spot`}
               className="w-full border-none"
               style={{ minHeight: "480px", width: "100%" }}
             />

@@ -4,31 +4,33 @@ export const AUSTIN_PHOTO =
   "https://rnlubphxootnmsurnuvr.supabase.co/storage/v1/object/public/assetsv1/Instructors/Austin_Accelerator.jpg" as const
 
 export const FLYER =
-  "https://rnlubphxootnmsurnuvr.supabase.co/storage/v1/object/public/assetsv1/Popups/Business_Workshop.png" as const
+  "https://rnlubphxootnmsurnuvr.supabase.co/storage/v1/object/public/assetsv1/Popups/business_workshop_december.png" as const
 
-/** Sunday, Nov 22, 2026 · 3:00 PM America/Chicago */
-export const WORKSHOP_START_MS = Date.parse("2026-11-22T15:00:00-06:00")
+/** Tuesday, Dec 15, 2026 · 6:00 PM America/Chicago */
+export const WORKSHOP_START_MS = Date.parse("2026-12-15T18:00:00-06:00")
 
 export const RSVP_FORM = {
   id: "UoxcpP6swhlIvNw1KHpi",
   url: "https://api.leadconnectorhq.com/widget/form/UoxcpP6swhlIvNw1KHpi",
 } as const
 
-export const SPOTS_STORAGE_KEY = "studioe_business_workshop_spots_left_v1" as const
+export const SPOTS_STORAGE_KEY = "studioe_business_workshop_spots_left_v2" as const
 export const SPOTS_CAPACITY = 20 as const
 export const SPOTS_MIN = 5 as const
 export const SPOTS_MAX = 15 as const
 
 export const EVENT = {
-  name: "Build Your Business in 90 Minutes",
-  dateLabel: "Sunday, November 22, 2026",
-  timeLabel: "3:00 PM – 4:30 PM",
-  venueName: "Studio E",
-  addressLine: "2657 W Division St",
+  name: "Business Growth Lab",
+  tagline: "Make Money Doing What You Love",
+  durationLabel: "60-Minute Intensive",
+  dateLabel: "Tuesday, December 15, 2026",
+  timeLabel: "6:00 PM – 7:00 PM",
+  venueName: "WEPA Mercado",
+  addressLine: "2559 W Division St",
   cityLine: "Chicago, IL",
   neighborhood: "Humboldt Park",
   mapsEmbedSrc:
-    "https://www.google.com/maps?q=2657+W+Division+St,+Chicago,+IL+60622&output=embed",
+    "https://www.google.com/maps?q=2559+W+Division+St,+Chicago,+IL+60622&output=embed",
 } as const
 
 export const LEARN_POINTS = [
@@ -69,7 +71,7 @@ export const FAQS = [
   {
     question: "Is this workshop free?",
     answer:
-      "Yes. Build Your Business in 90 Minutes is free to attend. Spots are limited—reserve yours below.",
+      "Yes. Business Growth Lab is free to attend. Spots are limited—reserve yours below.",
   },
   {
     question: "Who is this for?",
@@ -87,7 +89,7 @@ export const FAQS = [
   },
   {
     question: "Where is it?",
-    answer: "Studio E, 2657 W Division St, Chicago, IL, in Humboldt Park.",
+    answer: "WEPA Mercado, 2559 W Division St, Chicago, IL, in Humboldt Park.",
   },
   {
     question: "What should I bring?",

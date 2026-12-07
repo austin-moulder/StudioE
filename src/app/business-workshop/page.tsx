@@ -5,13 +5,13 @@ import BusinessWorkshopClient from "./BusinessWorkshopClient"
 import { EVENT, FLYER, META_PIXEL_ID } from "@/lib/business-workshop/config"
 
 export const metadata: Metadata = {
-  title: "Build Your Business in 90 Minutes | Studio E Workshop",
+  title: "Business Growth Lab | Studio E Workshop",
   description:
-    "Free 90-minute workshop with Austin Moulder. Learn to incorporate a business, build a killer offer, stack social proof, run scalable marketing, and drive sales. Sunday, Nov 22, 3–4:30 PM at Studio E, Chicago.",
+    "Free 60-minute Business Growth Lab with Austin Moulder. Learn to incorporate a business, build a killer offer, stack social proof, run scalable marketing, and drive sales. Tuesday, Dec 15, 6–7 PM at WEPA Mercado, Chicago.",
   openGraph: {
-    title: "Build Your Business in 90 Minutes — Studio E",
+    title: "Business Growth Lab — Studio E",
     description:
-      "Sunday, November 22 · 3:00–4:30 PM. Free workshop for professionals, students, MBAs, and founders.",
+      "Tuesday, December 15 · 6:00–7:00 PM at WEPA Mercado. Free workshop for professionals, students, MBAs, and founders.",
     url: "https://www.joinstudioe.com/business-workshop",
     type: "website",
     images: [
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
         url: FLYER,
         width: 1080,
         height: 1080,
-        alt: "Build Your Business in 90 Minutes workshop flyer",
+        alt: "Business Growth Lab workshop flyer — December 15 at WEPA Mercado",
       },
     ],
   },
