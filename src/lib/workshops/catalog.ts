@@ -87,8 +87,8 @@ function toListing(config: PopupClassLandingConfig): WorkshopListing {
     flyerAlt: copy.flyerAlt || `${event.name} flyer`,
     landingPath: LANDING_PATH_BY_ID[id] ?? `/${id}`,
     capacity: event.capacity,
-    // Existing bring-a-friend offer on workshop landings; excluded for Twerk per hub copy.
-    includesFriendFree: id !== "twerk-thursday",
+    // Bring-a-friend offers on paid workshop landings; free/first-class pages opt out.
+    includesFriendFree: Boolean(copy.friendHeadline) && id !== "twerk-thursday",
     soldOutDates: soldOut?.dates ?? (id === "twerk-thursday" ? TWERK_SOLD_OUT_DATES : undefined),
   }
 }

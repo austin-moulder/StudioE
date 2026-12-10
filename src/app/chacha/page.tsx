@@ -15,13 +15,13 @@ const scriptFont = Great_Vibes({
 const { assets, event } = CHACHA_CONFIG
 
 export const metadata: Metadata = {
-  title: "Cha-Cha Workshop | Studio E Chicago",
+  title: "Free Cha-Cha First Class | Studio E Chicago",
   description:
-    "Street-style cha-cha workshop in Humboldt Park for every level. The instructor scales the class so everyone leaves with something new. $25, bring a friend free. Tuesdays 7:30 PM at Studio E.",
+    "Try street-style cha-cha free at Studio E in Humboldt Park. All levels welcome. First class free ($30 value). Tuesdays 7:30 PM.",
   openGraph: {
-    title: "Cha-Cha Workshop — Studio E",
+    title: "Free Cha-Cha First Class — Studio E",
     description:
-      "The cha-cha danced at socials. All levels welcome. $25, bring a friend free. Tuesdays 7:30 PM.",
+      "The cha-cha danced at socials. All levels welcome. First class free. Tuesdays 7:30 PM.",
     url: "https://www.joinstudioe.com/chacha",
     type: "website",
     images: [
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
         url: assets.flyer,
         width: 1080,
         height: 1080,
-        alt: "Cha-Cha workshop flyer",
+        alt: "Cha-Cha workshop flyer — first class free",
       },
     ],
   },

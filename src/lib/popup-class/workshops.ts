@@ -64,8 +64,8 @@ export const POPUP_WORKSHOP_CARDS: readonly PopupWorkshopCard[] = [
     name: "Cha-Cha Workshop",
     nameEs: "Taller de Cha-Cha",
     flyer:
-      "https://rnlubphxootnmsurnuvr.supabase.co/storage/v1/object/public/assetsv1/Popups/ChaCha_PopUp.png",
-    flyerAlt: "Cha-Cha workshop flyer",
+      "https://rnlubphxootnmsurnuvr.supabase.co/storage/v1/object/public/assetsv1/Popups/Free_Cha_cha.png",
+    flyerAlt: "Cha-Cha workshop flyer — first class free",
     durationLabel: "7:30 PM – 8:30 PM",
     durationLabelEs: "7:30 PM – 8:30 PM",
     schedule: {

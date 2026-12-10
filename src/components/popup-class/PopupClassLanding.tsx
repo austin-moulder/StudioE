@@ -399,9 +399,28 @@ export default function PopupClassLanding({ config }: { config: PopupClassLandin
             <p className="text-white/85">
               {event.venueName} · {event.addressLine}
             </p>
-            <p className="font-montserrat text-lg font-black text-[var(--popup-accent)]">
-              {copy.priceFriendLine}
-            </p>
+            {typeof event.compareAtPrice === "number" ? (
+              <div
+                className="pt-1"
+                aria-label={`$${event.compareAtPrice} class value, today $${event.price}`}
+              >
+                <p className="font-montserrat text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--popup-soft)]">
+                  ${event.compareAtPrice} class value
+                </p>
+                <div className="mt-1 flex items-baseline justify-center gap-3">
+                  <span className="font-montserrat text-xl font-bold text-white/40 line-through">
+                    ${event.compareAtPrice}
+                  </span>
+                  <span className="font-montserrat text-2xl font-black text-[var(--popup-accent)]">
+                    Today: ${event.price}
+                  </span>
+                </div>
+              </div>
+            ) : (
+              <p className="font-montserrat text-lg font-black text-[var(--popup-accent)]">
+                {copy.priceFriendLine}
+              </p>
+            )}
           </div>
 
           <div className="mt-6 text-center">
@@ -739,7 +758,14 @@ export default function PopupClassLanding({ config }: { config: PopupClassLandin
             </p>
           ) : null}
           <div className="mt-6 space-y-1 text-sm text-white/90">
-            <p className="font-montserrat text-lg font-black">{copy.priceFriendLine}</p>
+            {typeof event.compareAtPrice === "number" ? (
+              <p className="font-montserrat text-lg font-black">
+                <span className="mr-2 text-white/45 line-through">${event.compareAtPrice}</span>
+                Today: ${event.price}
+              </p>
+            ) : (
+              <p className="font-montserrat text-lg font-black">{copy.priceFriendLine}</p>
+            )}
             <p>{dateLabel}</p>
             <p>{durationLabel}</p>
           </div>
@@ -782,8 +808,16 @@ export default function PopupClassLanding({ config }: { config: PopupClassLandin
               {ui.reserveSpot}
             </h2>
             <p className="mx-auto mt-3 max-w-md text-center text-base text-white/80">
-              {fillTemplate(ui.checkoutHelper, { priceLine: copy.priceFriendLine })}
+              {event.price === 0
+                ? "Reserve your free first class below. No payment required."
+                : fillTemplate(ui.checkoutHelper, { priceLine: copy.priceFriendLine })}
             </p>
+            {typeof event.compareAtPrice === "number" ? (
+              <p className="mx-auto mt-3 max-w-sm text-center font-montserrat text-sm font-black">
+                <span className="mr-2 text-white/40 line-through">${event.compareAtPrice}</span>
+                <span className="text-[var(--popup-accent)]">Today: ${event.price}</span>
+              </p>
+            ) : null}
             {soldOutNotice ? (
               <p className="mx-auto mt-3 max-w-md text-center text-sm font-semibold text-[var(--popup-soft)]">
                 {soldOutNotice.body}
@@ -793,14 +827,18 @@ export default function PopupClassLanding({ config }: { config: PopupClassLandin
               {checkoutSrc ? (
                 <iframe
                   src={checkoutSrc}
-                  title={`${event.name} checkout`}
+                  title={
+                    event.price === 0
+                      ? `Reserve your free ${event.name} spot`
+                      : `${event.name} checkout`
+                  }
                   className="block min-h-[820px] w-full border-0 bg-white"
                   loading="lazy"
-                  allow="payment *"
+                  allow={event.price === 0 ? undefined : "payment *"}
                 />
               ) : (
                 <div className="flex min-h-[240px] items-center justify-center px-6 text-sm text-stone-500">
-                  Loading checkout…
+                  {event.price === 0 ? "Loading form…" : "Loading checkout…"}
                 </div>
               )}
             </div>
@@ -813,10 +851,10 @@ export default function PopupClassLanding({ config }: { config: PopupClassLandin
                   rel="noopener noreferrer"
                   className="font-semibold text-[var(--popup-soft)] underline underline-offset-2"
                 >
-                  {ui.openCheckoutNewTab}
+                  {event.price === 0 ? "open the form in a new tab" : ui.openCheckoutNewTab}
                 </a>
               ) : (
-                ui.openCheckoutNewTab
+                event.price === 0 ? "open the form in a new tab" : ui.openCheckoutNewTab
               )}
               .
             </p>

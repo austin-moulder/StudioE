@@ -8,15 +8,15 @@ export const META_PIXEL_ID = "1976276599649833" as const
 
 export const CHACHA_CONFIG: PopupClassLandingConfig = {
   id: "chacha",
-  checkoutUrl: "https://studioe-danceclassestraining.com/chacha",
+  checkoutUrl: "https://api.leadconnectorhq.com/widget/form/N4PKmZOQ8t1jCOKzKv8b",
   embedCheckout: true,
-  spotsStorageKey: "studioe_chacha_spots_left_v1",
+  spotsStorageKey: "studioe_chacha_spots_left_v2",
   theme: BALLROOM_POPUP_THEME,
   bannerStripe: "ballroom",
   utm: {
     utm_source: "meta",
     utm_medium: "paid_social",
-    utm_campaign: "chacha_tuesday",
+    utm_campaign: "chacha_first_class_free",
   },
   event: {
     name: "Cha-Cha Workshop",
@@ -26,7 +26,8 @@ export const CHACHA_CONFIG: PopupClassLandingConfig = {
     timeZone: "America/Chicago",
     weekday: 2,
     durationLabel: "7:30 PM to 8:30 PM",
-    price: 25,
+    price: 0,
+    compareAtPrice: 30,
     capacity: 20,
     venueName: "Studio E",
     addressLine: "2657 W Division St",
@@ -37,9 +38,9 @@ export const CHACHA_CONFIG: PopupClassLandingConfig = {
   },
   assets: {
     flyer:
-      "https://rnlubphxootnmsurnuvr.supabase.co/storage/v1/object/public/assetsv1/Popups/ChaCha_PopUp.png",
+      "https://rnlubphxootnmsurnuvr.supabase.co/storage/v1/object/public/assetsv1/Popups/Free_Cha_cha.png",
     video:
-      "https://rnlubphxootnmsurnuvr.supabase.co/storage/v1/object/public/assetsv1/Popups/ChaCha_Vid.mp4",
+      "https://rnlubphxootnmsurnuvr.supabase.co/storage/v1/object/public/assetsv1/Popups/Free_Cha_cha.mp4",
   },
   learnPoints: [
     { lead: "Get the social timing", rest: "so cha-cha feels natural on a crowded floor" },
@@ -47,36 +48,35 @@ export const CHACHA_CONFIG: PopupClassLandingConfig = {
     { lead: "Use it the same night", rest: "at the social, not just in the lesson" },
   ],
   copy: {
-    accentLabel: "Tuesday Night Cha-Cha",
-    heroHeadline: "Cha-Cha the Way It’s Danced at Socials.",
+    accentLabel: "First Class Free · Tuesday Cha-Cha",
+    heroHeadline: "Try Cha-Cha Free. Leave With Your Confidence Back.",
     heroSubheadline:
       "All levels welcome. The instructor scales the class up and down so everyone leaves with at least one new thing—street-style cha-cha you can actually use on the social floor.",
-    primaryCta: "Reserve My Spot for $25",
-    secondaryCta: "Bring My Friend",
+    primaryCta: "Reserve My Free Class",
+    secondaryCta: "",
     capacityNote:
-      "Only 20 tickets available so the instructor can meet you where you are.",
+      "Only 20 free spots available so the instructor can meet you where you are.",
     videoHeadline: "Ballroom Polish. Social Floor Energy.",
     educationHeadline: "The Cha-Cha People Actually Dance.",
     educationBody:
       "This is street-style cha-cha—the version you hear and dance at socials—not a competition syllabus. The room has a little ballroom polish. The dancing is built for a real floor. Beginners get a clear basic. Dancers who already know cha-cha get the next layer. The instructor scales the same material so every level takes away at least one new thing.",
-    offerHeadline: "Your $25 Gets You In",
-    friendHeadline: "Bring Your Best Friend Free",
-    friendBody:
-      "Your ticket includes one free spot for a friend who is new to the studio. Learn the social cha-cha together and take it straight to the floor.",
-    priceFriendLine: "$25 · Bring a friend free",
-    limitedHeadline: "Only 20 Tickets Available",
+    offerHeadline: "Your First Class Is Free",
+    friendHeadline: "",
+    friendBody: "",
+    priceFriendLine: "$30 class value · Today: $0",
+    limitedHeadline: "Only 20 Free Spots Available",
     limitedBody:
       "We keep the room small so the instructor can scale the material and everyone has room to dance.",
     communityHeadline: "One Class. Something New for Every Level.",
     communityBody:
       "Absolute beginners are welcome, and so are people who already dance cha-cha at socials. The curriculum moves with the room, so nobody sits through a class that is only for someone else.",
-    communityBadge: "All levels · Everyone leaves with something new",
+    communityBadge: "All levels · First class free",
     finalHeadline: "Your Tuesday Night Plans Are Set.",
     finalBody:
-      "Grab your ticket, bring a friend or come solo, and leave with cha-cha you can dance at the social.",
+      "Reserve your free first cha-cha class, show up, and leave with moves you can dance at the social.",
     countdownEnded: "Class is starting soon.",
-    stickyCta: "Reserve My Spot — $25",
-    flyerAlt: "Cha-Cha workshop flyer at Studio E — bring a friend for free, $25",
+    stickyCta: "Reserve My Free Class",
+    flyerAlt: "Cha-Cha workshop flyer at Studio E — first class free",
     videoAriaLabel: "Cha-Cha class at Studio E",
   },
   offerBullets: [
@@ -84,16 +84,20 @@ export const CHACHA_CONFIG: PopupClassLandingConfig = {
     "The cha-cha danced at socials",
     "Curriculum scaled so every level learns something new",
     "All levels welcome, including absolute beginners",
-    "Come alone or bring one friend free (new to the studio)",
+    "First class free — $30 value, today $0",
     "Personalized instruction in a capped 20-person class",
   ],
   offerTerms: [
-    "The paying customer and free friend must attend together.",
-    "The free friend must be new to the studio.",
-    "One free friend per paid ticket.",
-    "Only 20 total tickets available.",
+    "Offer applies to your first Cha-Cha Workshop class at Studio E.",
+    "Reserve a spot in advance — walk-ins are not guaranteed.",
+    "Only 20 free spots available per class.",
   ],
   faqs: [
+    {
+      question: "Is the first class really free?",
+      answer:
+        "Yes. Your first Cha-Cha Workshop is free when you reserve a spot. The class is normally a $30 value — today it’s $0.",
+    },
     {
       question: "Do I need dance experience?",
       answer:
@@ -111,12 +115,7 @@ export const CHACHA_CONFIG: PopupClassLandingConfig = {
     },
     {
       question: "Do I need a partner?",
-      answer: "No. Come alone or bring a friend. You’ll still get to practice the social cha-cha.",
-    },
-    {
-      question: "Can I bring a friend?",
-      answer:
-        "Yes. Each paid ticket includes one free friend who is new to the studio. You must attend together.",
+      answer: "No. Come alone — you’ll still get to practice the social cha-cha.",
     },
     {
       question: "Where is the class?",
@@ -131,6 +130,10 @@ export const CHACHA_CONFIG: PopupClassLandingConfig = {
       question: "What time should I arrive?",
       answer: "We recommend arriving 10 to 15 minutes early for check-in.",
     },
-    CANT_MAKE_THIS_WEEK_FAQ,
+    {
+      ...CANT_MAKE_THIS_WEEK_FAQ,
+      answer:
+        "Still reserve your free spot. You’ll get first dibs on the next class so you don’t get sold out again — we hold these several times per month.",
+    },
   ],
 }

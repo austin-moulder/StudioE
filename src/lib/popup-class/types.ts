@@ -237,6 +237,8 @@ export type PopupClassLandingConfig = {
     format: string
     durationLabel: string
     price: number
+    /** When set, show strikethrough compare-at (e.g. $30) vs today’s price (e.g. $0). */
+    compareAtPrice?: number
     capacity: number
     venueName: string
     addressLine: string
