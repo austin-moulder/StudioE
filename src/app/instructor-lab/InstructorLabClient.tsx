@@ -1,6 +1,7 @@
 "use client"
 
 import Image from "next/image"
+import Link from "next/link"
 import { useEffect, useState } from "react"
 import Script from "next/script"
 import {
@@ -18,7 +19,38 @@ const FORM_URL = "https://api.leadconnectorhq.com/widget/form/GxAgj06fJQPDRveEtO
 const FORM_ID = "GxAgj06fJQPDRveEtOwz"
 const FORM_IFRAME_ID = `inline-${FORM_ID}`
 
-const PRIMARY_CTA = "Apply for the 4-Week Instructor Lab"
+const PRIMARY_CTA = "Apply for the next Instructor Lab cohort."
+const DEPOSIT = 699
+const SPOTS_STORAGE_KEY = "studioe_instructor_lab_spots_left_v1"
+const SPOTS_CAPACITY = 20
+const SPOTS_MIN = 5
+const SPOTS_MAX = 11
+
+/** Next calendar month, e.g. "January 2027" — rolls forward automatically. */
+function getNextCohortStartLabel(now = new Date()): string {
+  const start = new Date(now.getFullYear(), now.getMonth() + 1, 1)
+  return start.toLocaleDateString("en-US", { month: "long", year: "numeric" })
+}
+
+function getSpotsLeft(): number {
+  if (typeof window === "undefined") return 8
+  try {
+    const raw = window.localStorage.getItem(SPOTS_STORAGE_KEY)
+    if (raw) {
+      const n = Number(raw)
+      if (Number.isInteger(n) && n >= SPOTS_MIN && n <= SPOTS_MAX) return n
+    }
+  } catch {
+    /* ignore */
+  }
+  const count = Math.floor(Math.random() * (SPOTS_MAX - SPOTS_MIN + 1)) + SPOTS_MIN
+  try {
+    window.localStorage.setItem(SPOTS_STORAGE_KEY, String(count))
+  } catch {
+    /* ignore */
+  }
+  return count
+}
 
 const VIBES =
   "https://rnlubphxootnmsurnuvr.supabase.co/storage/v1/object/public/assetsv1/Vibes" as const
@@ -129,18 +161,35 @@ function enableFormEmbedScrollFallback() {
   iframe.style.overflow = "auto"
 }
 
-const FOR_YOU = [
-  "You already dance Salsa, Bachata, or Cumbia and want to teach.",
-  "You want to lead — not just take more classes.",
-  "You’re connected to the Puerto Rican and broader Latin dance community in Chicago.",
-  "You can commit at least 3 hours per week for 4 weeks, in person at Studio E.",
+const QUALIFICATIONS = [
+  {
+    title: "Already dance Salsa, Bachata, or Cumbia",
+    body: "This lab builds instructors, not first-time dancers.",
+    fallback: true,
+  },
+  {
+    title: "Can attend 3 hours weekly for 4 weeks",
+    body: "In person at Studio E. Weekly schedule is finalized with the accepted cohort.",
+    fallback: false,
+  },
+  {
+    title: "Wants to teach — not just take classes",
+    body: "You’re here to lead, demo-teach, and grow into an instructor role.",
+    fallback: false,
+  },
+  {
+    title: "Will complete the trial instruction period",
+    body: "After the lab: 6 weeks teaching at least 3 classes per week to earn your deposit back.",
+    fallback: false,
+  },
 ] as const
 
 const NOT_FOR_YOU = [
+  "You don’t already dance Salsa, Bachata, or Cumbia — start with a free first class instead.",
   "You only want more social classes with no teaching responsibility.",
   "You can’t commit 3 hours per week for 4 weeks.",
   "You’re looking for a casual workshop, not a selective instructor pathway.",
-  "You’re not ready to be coached, evaluated, and demo-teach in front of students.",
+  "You’re not ready to complete the trial instruction period after the lab.",
 ] as const
 
 const OVERVIEW = [
@@ -150,7 +199,7 @@ const OVERVIEW = [
   },
   {
     title: "3 hours per week",
-    body: "12 hours of lab training total, plus a founder private and access to live Studio E classes.",
+    body: "12 hours of lab training total, plus a founder private and unlimited Studio E classes.",
   },
   {
     title: "Hands-on teaching",
@@ -159,6 +208,17 @@ const OVERVIEW = [
   {
     title: "Instructor pathway",
     body: "Successful participants may earn a place on the paid Studio E instructor team.",
+  },
+] as const
+
+const EXTRA_BENEFITS = [
+  {
+    title: "Retake coverage",
+    body: "One $699 deposit covers retaking the Instructor Lab up to 3 times.",
+  },
+  {
+    title: "Unlimited class access",
+    body: "All Instructor Lab participants get unlimited access to Studio E classes.",
   },
 ] as const
 
@@ -249,7 +309,12 @@ const FAQS = [
   {
     question: "What’s included beyond the weekly lab?",
     answer:
-      "A private lesson with the founder of Studio E (a $150 value), plus access to live Studio E classes during the program.",
+      "A private lesson with the founder of Studio E (a $150 value), plus unlimited access to Studio E classes for all Instructor Lab participants. One deposit also covers retaking the lab up to 3 times.",
+  },
+  {
+    question: "Can I retake the Instructor Lab?",
+    answer:
+      "Yes. Your single $699 refundable deposit covers retaking the Instructor Lab up to 3 times if you need another run to complete the pathway.",
   },
   {
     question: "Can I teach at other studios using this method?",
@@ -301,8 +366,12 @@ declare global {
 
 export default function InstructorLabClient() {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0)
+  const [spotsLeft, setSpotsLeft] = useState<number | null>(null)
+  const [cohortStartLabel] = useState(() => getNextCohortStartLabel())
 
   useEffect(() => {
+    setSpotsLeft(getSpotsLeft())
+
     window.dataLayer = window.dataLayer || []
     window.dataLayer.push({
       event: "ViewContent",
@@ -351,7 +420,7 @@ export default function InstructorLabClient() {
             href="#apply"
             className="rounded-xl bg-[#FF3366] px-3 py-2 font-montserrat text-[10px] font-black uppercase tracking-wide text-white sm:px-4 sm:text-xs"
           >
-            Apply
+            Apply Now
           </a>
         </div>
       </header>
@@ -368,7 +437,7 @@ export default function InstructorLabClient() {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#0B0B0F]/55 via-[#0B0B0F]/85 to-[#0B0B0F]" />
 
-        <div className="relative mx-auto max-w-3xl px-4 pb-14 pt-12 sm:px-6 sm:pb-16 sm:pt-16">
+        <div className="relative mx-auto max-w-3xl px-4 pb-14 pt-10 sm:px-6 sm:pb-16 sm:pt-14">
           <p className="text-center font-montserrat text-[11px] font-bold uppercase tracking-[0.28em] text-[#FF7A5A]">
             Selective instructor pathway · Humboldt Park
           </p>
@@ -380,30 +449,36 @@ export default function InstructorLabClient() {
             teach, lead, and be considered for the paid Studio E instructor team.
           </p>
 
-          <div className="mx-auto mt-7 grid max-w-lg grid-cols-2 gap-3 text-center sm:grid-cols-4">
-            {[
-              { label: "Length", value: "4 weeks" },
-              { label: "Time", value: "3 hrs / week" },
-              { label: "Format", value: "In person" },
-              { label: "City", value: "Chicago" },
-            ].map((item) => (
-              <div
-                key={item.label}
-                className="rounded-xl border border-white/10 bg-black/40 px-2 py-3"
-              >
-                <p className="text-[10px] font-bold uppercase tracking-wider text-white/50">
-                  {item.label}
-                </p>
-                <p className="mt-1 font-montserrat text-sm font-black">{item.value}</p>
-              </div>
-            ))}
+          <div className="mx-auto mt-6 max-w-md rounded-2xl border border-[#FF3366]/35 bg-[#FF3366]/10 px-5 py-4 text-center">
+            <p className="font-montserrat text-[10px] font-bold uppercase tracking-[0.2em] text-[#FF7A5A]">
+              Commitment
+            </p>
+            <p className="mt-1 font-montserrat text-3xl font-black text-white sm:text-4xl">
+              ${DEPOSIT}{" "}
+              <span className="text-lg font-bold text-white/85 sm:text-xl">refundable deposit</span>
+            </p>
+            <p className="mt-2 text-xs leading-relaxed text-white/70">
+              One deposit covers retaking the lab up to 3 times · Unlimited Studio E classes included
+            </p>
           </div>
 
-          <div className="mx-auto mt-8 flex max-w-md justify-center">
+          <div className="mx-auto mt-5 flex max-w-md flex-col items-center gap-2 text-center">
+            {spotsLeft !== null ? (
+              <p className="font-montserrat text-sm font-bold text-[#FFD166]">
+                Only {spotsLeft} of {SPOTS_CAPACITY} spots left
+              </p>
+            ) : null}
+            <p className="text-sm text-white/80">
+              Next cohort starts{" "}
+              <span className="font-semibold text-white">{cohortStartLabel}</span>
+            </p>
+          </div>
+
+          <div className="mx-auto mt-6 flex max-w-md justify-center">
             <ApplyButton placement="hero" />
           </div>
           <p className="mx-auto mt-3 max-w-md text-center text-xs text-white/55">
-            Small cohort. Weekly schedule finalized with accepted applicants.
+            Apply Now · Weekly schedule finalized with accepted applicants.
           </p>
           <p className="mx-auto mt-4 flex items-center justify-center gap-1.5 text-sm text-white/70">
             <MapPin className="h-4 w-4 text-[#FF3366]" aria-hidden />
@@ -412,7 +487,58 @@ export default function InstructorLabClient() {
         </div>
       </section>
 
-      {/* Cohort 1 proof */}
+      {/* 2. Qualification block */}
+      <section
+        className="border-t border-white/10 px-4 py-14 sm:px-6"
+        aria-labelledby="qualify-heading"
+      >
+        <div className="mx-auto max-w-3xl">
+          <p className="text-center font-montserrat text-[11px] font-bold uppercase tracking-[0.22em] text-[#FF7A5A]">
+            Before you apply
+          </p>
+          <h2
+            id="qualify-heading"
+            className="mt-2 text-center font-montserrat text-3xl font-black tracking-tight sm:text-4xl"
+          >
+            You should apply if you…
+          </h2>
+          <ul className="mt-8 space-y-3">
+            {QUALIFICATIONS.map((item) => (
+              <li
+                key={item.title}
+                className="rounded-2xl border border-emerald-500/20 bg-emerald-500/5 px-4 py-4"
+              >
+                <div className="flex gap-3">
+                  <Check className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" aria-hidden />
+                  <div>
+                    <p className="font-montserrat text-sm font-black text-white sm:text-base">
+                      {item.title}
+                    </p>
+                    <p className="mt-1 text-sm leading-relaxed text-white/75">{item.body}</p>
+                    {item.fallback ? (
+                      <p className="mt-2 text-sm text-white/70">
+                        Don&apos;t dance yet?{" "}
+                        <Link
+                          href="/founder-deal"
+                          className="font-semibold text-[#FF7A5A] underline underline-offset-2 hover:text-[#FFD166]"
+                        >
+                          Reserve your first class free
+                        </Link>{" "}
+                        first, then come back when you&apos;re ready to teach.
+                      </p>
+                    ) : null}
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div className="mx-auto mt-10 flex max-w-md justify-center">
+            <ApplyButton placement="qualify" />
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Cohort 1 proof */}
       <section
         className="border-y border-white/10 bg-[#121018] px-4 py-12 sm:px-6 sm:py-14"
         aria-labelledby="cohort-heading"
@@ -454,35 +580,6 @@ export default function InstructorLabClient() {
 
           <div className="mt-10">
             <PhotoStrip photos={PHOTOS.slice(0, 3)} />
-          </div>
-        </div>
-      </section>
-
-      {/* 4. This is for you if */}
-      <section
-        className="px-4 py-14 sm:px-6"
-        aria-labelledby="for-you-heading"
-      >
-        <div className="mx-auto max-w-3xl">
-          <h2
-            id="for-you-heading"
-            className="text-center font-montserrat text-3xl font-black tracking-tight sm:text-4xl"
-          >
-            This is for you if…
-          </h2>
-          <ul className="mt-8 space-y-3">
-            {FOR_YOU.map((item) => (
-              <li
-                key={item}
-                className="flex gap-3 rounded-2xl border border-emerald-500/20 bg-emerald-500/5 px-4 py-4"
-              >
-                <Check className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" aria-hidden />
-                <span className="text-sm leading-relaxed text-white/90 sm:text-base">{item}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="mx-auto mt-10 flex max-w-md justify-center">
-            <ApplyButton placement="for_you" />
           </div>
         </div>
       </section>
@@ -659,16 +756,29 @@ export default function InstructorLabClient() {
               <p className="mt-3 font-montserrat text-2xl font-bold text-white/35 line-through">
                 $2,649
               </p>
-              <p className="mt-1 font-montserrat text-5xl font-black text-[#FF3366]">$699</p>
+              <p className="mt-1 font-montserrat text-5xl font-black text-[#FF3366]">${DEPOSIT}</p>
               <p className="mt-2 text-sm font-semibold text-white/80">Refundable deposit</p>
               <p className="mx-auto mt-3 max-w-md text-xs leading-relaxed text-white/55">
                 Each lab session is typically a $500 28-day challenge we run for our students—$2,499
                 in training value—plus a private lesson with the Studio E founder valued at $150.
-                Your commitment is a $699 refundable deposit.
+                Your commitment is a ${DEPOSIT} refundable deposit.
               </p>
             </div>
 
             <div className="space-y-5 px-6 py-7">
+              <div className="grid gap-3 sm:grid-cols-2">
+                {EXTRA_BENEFITS.map((benefit) => (
+                  <div
+                    key={benefit.title}
+                    className="rounded-xl border border-[#FFD166]/25 bg-[#FFD166]/10 px-4 py-3"
+                  >
+                    <p className="font-montserrat text-xs font-black uppercase tracking-wide text-[#FFD166]">
+                      {benefit.title}
+                    </p>
+                    <p className="mt-1 text-sm leading-relaxed text-white/85">{benefit.body}</p>
+                  </div>
+                ))}
+              </div>
               <div>
                 <h3 className="flex items-center gap-2 font-montserrat text-sm font-black">
                   <ShieldCheck className="h-4 w-4 text-[#FF3366]" aria-hidden />
@@ -685,7 +795,7 @@ export default function InstructorLabClient() {
               </div>
               <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-100/90">
                 Complete the 4-week lab, meet attendance, and finish 6 weeks of instructing at least
-                3 classes per week. Studio E then refunds your full $699 deposit.
+                3 classes per week. Studio E then refunds your full ${DEPOSIT} deposit.
               </div>
               <div className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white/65">
                 If you decide not to pursue the instructor route, miss more than one session, or
@@ -766,21 +876,23 @@ export default function InstructorLabClient() {
         <div className="mx-auto max-w-xl text-center">
           <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/20 px-3 py-1 font-montserrat text-[10px] font-bold uppercase tracking-[0.16em]">
             <Users className="h-3.5 w-3.5" aria-hidden />
-            Small cohort · Limited spots
+            {spotsLeft !== null
+              ? `${spotsLeft} of ${SPOTS_CAPACITY} spots left · Starts ${cohortStartLabel}`
+              : `Cap of ${SPOTS_CAPACITY} · Starts ${cohortStartLabel}`}
           </p>
           <h2 className="mt-4 font-montserrat text-3xl font-black tracking-tight sm:text-4xl">
             Ready to lead at Studio E?
           </h2>
           <p className="mx-auto mt-3 max-w-md text-base text-white/90">
-            4 weeks. 3 hours per week. Chicago, in person. Apply if you’re serious about becoming a
-            Latin dance instructor.
+            ${DEPOSIT} refundable deposit. 4 weeks. 3 hours per week. Chicago, in person. Unlimited
+            class access included.
           </p>
           <div className="mx-auto mt-8 flex max-w-md justify-center">
             <ApplyButton placement="final" variant="outline" />
           </div>
           <p className="mt-4 flex items-center justify-center gap-1.5 text-xs text-white/70">
             <Clock className="h-3.5 w-3.5" aria-hidden />
-            Choose a schedule that works for the selected cohort
+            Next cohort starts {cohortStartLabel}
           </p>
         </div>
       </section>
@@ -791,6 +903,13 @@ export default function InstructorLabClient() {
             <h2 className="font-montserrat text-2xl font-black tracking-tight sm:text-3xl">
               {PRIMARY_CTA}
             </h2>
+            <p className="mx-auto mt-2 max-w-md text-sm font-semibold text-[#FF3366]">
+              ${DEPOSIT} refundable deposit
+              {spotsLeft !== null
+                ? ` · ${spotsLeft} of ${SPOTS_CAPACITY} spots left`
+                : ""}{" "}
+              · Starts {cohortStartLabel}
+            </p>
             <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-stone-600">
               Submit the short application below. Include your general weekly availability — there
               is no predetermined day locked yet. Weekly schedule is finalized with the accepted
@@ -813,7 +932,7 @@ export default function InstructorLabClient() {
               data-height="700"
               data-layout-iframe-id={FORM_IFRAME_ID}
               data-form-id={FORM_ID}
-              title="Apply for the 4-Week Instructor Lab"
+              title="Apply for the next Instructor Lab cohort"
               className="w-full border-none"
               style={{ minHeight: "700px", width: "100%" }}
             />
