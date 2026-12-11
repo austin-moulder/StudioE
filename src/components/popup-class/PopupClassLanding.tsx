@@ -1,8 +1,9 @@
 "use client"
 
 import Image from "next/image"
+import Link from "next/link"
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react"
-import { Check, ChevronDown, MapPin, Users } from "lucide-react"
+import { ArrowRight, Check, ChevronDown, MapPin, Users } from "lucide-react"
 import {
   formatEventDateLabel,
   getCountdownParts,
@@ -858,6 +859,50 @@ export default function PopupClassLanding({ config }: { config: PopupClassLandin
               )}
               .
             </p>
+          </div>
+        </section>
+      ) : null}
+
+      {config.exploreLinks && config.exploreLinks.length > 0 ? (
+        <section
+          className="border-t border-white/10 bg-[var(--popup-alt)] px-4 py-12 sm:px-6"
+          aria-labelledby="explore-heading"
+        >
+          <div className="mx-auto max-w-xl">
+            <h2
+              id="explore-heading"
+              className="text-center font-montserrat text-2xl font-black tracking-tight sm:text-3xl"
+            >
+              Want a different style?
+            </h2>
+            <p className="mx-auto mt-3 max-w-md text-center text-sm leading-relaxed text-white/75">
+              Reserve another first class free, or browse everything coming up.
+            </p>
+            <ul className="mt-8 space-y-3">
+              {config.exploreLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="group flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-white/5 px-4 py-4 transition hover:border-[color-mix(in_srgb,var(--popup-accent)_55%,transparent)] hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--popup-accent)]"
+                  >
+                    <span>
+                      <span className="block font-montserrat text-sm font-black text-white sm:text-base">
+                        {link.label}
+                      </span>
+                      {link.note ? (
+                        <span className="mt-0.5 block text-xs text-white/60 sm:text-sm">
+                          {link.note}
+                        </span>
+                      ) : null}
+                    </span>
+                    <ArrowRight
+                      className="h-5 w-5 shrink-0 text-[var(--popup-accent)] transition group-hover:translate-x-0.5"
+                      aria-hidden
+                    />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       ) : null}

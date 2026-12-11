@@ -15,13 +15,13 @@ const scriptFont = Great_Vibes({
 const { assets, event } = MERENGUE_CONFIG
 
 export const metadata: Metadata = {
-  title: "Merengue Workshop | Studio E Chicago",
+  title: "Free Merengue First Class | Studio E Chicago",
   description:
-    "High-energy merengue workshop in Humboldt Park for every level. Learn the basics and the tricks that give you unlimited variety. $25, bring a friend free. Wednesdays 6:30 PM at Studio E.",
+    "Try high-energy merengue free at Studio E in Humboldt Park. All levels welcome. First class free ($30 value). Wednesdays 6:30 PM.",
   openGraph: {
-    title: "Merengue Workshop — Studio E",
+    title: "Free Merengue First Class — Studio E",
     description:
-      "Absolute beginners learn the basics. Intermediate dancers level up their creativity. $25, bring a friend free. Wednesdays 6:30 PM.",
+      "Absolute beginners learn the basics. Intermediate dancers level up their creativity. First class free. Wednesdays 6:30 PM.",
     url: "https://www.joinstudioe.com/merengue",
     type: "website",
     images: [
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
         url: assets.flyer,
         width: 1080,
         height: 1080,
-        alt: "Merengue partnerwork workshop flyer",
+        alt: "Merengue workshop flyer — first class free",
       },
     ],
   },

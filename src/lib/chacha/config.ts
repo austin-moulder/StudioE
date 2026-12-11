@@ -92,6 +92,23 @@ export const CHACHA_CONFIG: PopupClassLandingConfig = {
     "Reserve a spot in advance — walk-ins are not guaranteed.",
     "Only 20 free spots available per class.",
   ],
+  exploreLinks: [
+    {
+      href: "/merengue",
+      label: "Free Merengue first class",
+      note: "Wednesdays 6:30 PM",
+    },
+    {
+      href: "/founder-deal",
+      label: "First class free — Salsa, Bachata, or Cumbia",
+      note: "Reserve any beginner-friendly style",
+    },
+    {
+      href: "/workshops",
+      label: "See all upcoming workshops",
+      note: "Full schedule across every style",
+    },
+  ],
   faqs: [
     {
       question: "Is the first class really free?",

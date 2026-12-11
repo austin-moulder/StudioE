@@ -268,6 +268,12 @@ export type PopupClassLandingConfig = {
   offerBullets: readonly string[]
   offerTerms: readonly string[]
   faqs: readonly FaqItem[]
+  /** Optional redirects to other free first classes or the workshops hub. */
+  exploreLinks?: readonly {
+    href: string
+    label: string
+    note?: string
+  }[]
   /**
    * Optional Spanish pack. When present, a language toggle appears at the top of the page.
    * English uses the top-level copy/bullets/faqs; Spanish swaps these fields in.

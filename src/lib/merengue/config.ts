@@ -8,15 +8,15 @@ export const META_PIXEL_ID = "1976276599649833" as const
 
 export const MERENGUE_CONFIG: PopupClassLandingConfig = {
   id: "merengue",
-  checkoutUrl: "https://studioe-danceclassestraining.com/merengue",
+  checkoutUrl: "https://api.leadconnectorhq.com/widget/form/Hb2PtTkFSknH7QtSFDFT",
   embedCheckout: true,
-  spotsStorageKey: "studioe_merengue_spots_left_v1",
+  spotsStorageKey: "studioe_merengue_spots_left_v2",
   theme: DOMINICAN_POPUP_THEME,
   bannerStripe: "dominican",
   utm: {
     utm_source: "meta",
     utm_medium: "paid_social",
-    utm_campaign: "merengue_wednesday",
+    utm_campaign: "merengue_first_class_free",
   },
   event: {
     name: "Merengue Workshop",
@@ -26,7 +26,8 @@ export const MERENGUE_CONFIG: PopupClassLandingConfig = {
     timeZone: "America/Chicago",
     weekday: 3,
     durationLabel: "6:30 PM to 7:30 PM",
-    price: 25,
+    price: 0,
+    compareAtPrice: 30,
     capacity: 20,
     venueName: "Studio E",
     addressLine: "2657 W Division St",
@@ -37,9 +38,9 @@ export const MERENGUE_CONFIG: PopupClassLandingConfig = {
   },
   assets: {
     flyer:
-      "https://rnlubphxootnmsurnuvr.supabase.co/storage/v1/object/public/assetsv1/Popups/Merengue_PopUp.png",
+      "https://rnlubphxootnmsurnuvr.supabase.co/storage/v1/object/public/assetsv1/Popups/Merengue_Free.png",
     video:
-      "https://rnlubphxootnmsurnuvr.supabase.co/storage/v1/object/public/assetsv1/Popups/Merengue_Vid.mp4",
+      "https://rnlubphxootnmsurnuvr.supabase.co/storage/v1/object/public/assetsv1/Popups/Merengue_Free.mp4",
   },
   learnPoints: [
     { lead: "Learn the basic step", rest: "so you can start the same night" },
@@ -47,36 +48,35 @@ export const MERENGUE_CONFIG: PopupClassLandingConfig = {
     { lead: "Stay on the floor", rest: "without running out of ideas" },
   ],
   copy: {
-    accentLabel: "Wednesday Night Merengue",
-    heroHeadline: "Merengue: Learn the Basics. Dance It All Night.",
+    accentLabel: "First Class Free · Wednesday Merengue",
+    heroHeadline: "Try Merengue Free. Learn the Basics. Dance It All Night.",
     heroSubheadline:
       "A high-energy workshop for every level. Absolute beginners get the basics. If you already dance merengue, a few hidden tricks give you unlimited variety on the floor.",
-    primaryCta: "Reserve My Spot for $25",
-    secondaryCta: "Bring My Friend",
+    primaryCta: "Reserve My Free Class",
+    secondaryCta: "",
     capacityNote:
-      "Only 20 tickets available for personalized instruction and enough floor space to really move.",
+      "Only 20 free spots available for personalized instruction and enough floor space to really move.",
     videoHeadline: "High Energy. Built to Last All Night.",
     educationHeadline: "Basics First. Then Unlimited Variety.",
     educationBody:
       "Merengue is the Dominican party dance—a simple step with more room to play than it looks. We start with the basics so absolute beginners can get on the floor, then show the small tricks that keep the same dance feeling new for hours. Intermediate dancers use those tricks to level up their creativity fast.",
-    offerHeadline: "Your $25 Gets You In",
-    friendHeadline: "Bring Your Best Friend Free",
-    friendBody:
-      "Your ticket includes one free spot for a friend who is new to the studio. Learn the partnerwork together and take it straight to the social floor.",
-    priceFriendLine: "$25 · Bring a friend free",
-    limitedHeadline: "Only 20 Tickets Available",
+    offerHeadline: "Your First Class Is Free",
+    friendHeadline: "",
+    friendBody: "",
+    priceFriendLine: "$30 class value · Today: $0",
+    limitedHeadline: "Only 20 Free Spots Available",
     limitedBody:
       "We keep the room small so the instructor can coach your step and everyone has room to dance.",
     communityHeadline: "The Dance You Can Keep Going",
     communityBody:
       "Merengue fills Dominican parties because the step is simple and the variations never run out. This workshop is the fastest way to learn it—welcoming for absolute beginners, and a creativity boost if you already know the basic.",
-    communityBadge: "All levels · Absolute beginners welcome",
+    communityBadge: "All levels · First class free",
     finalHeadline: "Your Wednesday Night Plans Are Set.",
     finalBody:
-      "Grab your ticket, bring a friend or come solo, and leave with merengue you can dance all night.",
+      "Reserve your free first merengue class, show up, and leave with moves you can dance all night.",
     countdownEnded: "Class is starting soon.",
-    stickyCta: "Reserve My Spot — $25",
-    flyerAlt: "Merengue partnerwork workshop flyer at Studio E — bring a friend for free, $25",
+    stickyCta: "Reserve My Free Class",
+    flyerAlt: "Merengue workshop flyer at Studio E — first class free",
     videoAriaLabel: "Merengue class energy at Studio E",
   },
   offerBullets: [
@@ -84,16 +84,37 @@ export const MERENGUE_CONFIG: PopupClassLandingConfig = {
     "Basics for absolute beginners",
     "Hidden tricks that give you unlimited variety on the dance floor",
     "Partnerwork you can use the same night",
-    "Come alone or bring one friend free (new to the studio)",
+    "First class free — $30 value, today $0",
     "Personalized instruction in a capped 20-person class",
   ],
   offerTerms: [
-    "The paying customer and free friend must attend together.",
-    "The free friend must be new to the studio.",
-    "One free friend per paid ticket.",
-    "Only 20 total tickets available.",
+    "Offer applies to your first Merengue Workshop class at Studio E.",
+    "Reserve a spot in advance — walk-ins are not guaranteed.",
+    "Only 20 free spots available per class.",
+  ],
+  exploreLinks: [
+    {
+      href: "/chacha",
+      label: "Free Cha-Cha first class",
+      note: "Tuesdays 7:30 PM",
+    },
+    {
+      href: "/founder-deal",
+      label: "First class free — Salsa, Bachata, or Cumbia",
+      note: "Reserve any beginner-friendly style",
+    },
+    {
+      href: "/workshops",
+      label: "See all upcoming workshops",
+      note: "Full schedule across every style",
+    },
   ],
   faqs: [
+    {
+      question: "Is the first class really free?",
+      answer:
+        "Yes. Your first Merengue Workshop is free when you reserve a spot. The class is normally a $30 value — today it’s $0.",
+    },
     {
       question: "Do I need dance experience?",
       answer:
@@ -107,12 +128,7 @@ export const MERENGUE_CONFIG: PopupClassLandingConfig = {
     {
       question: "Do I need a partner?",
       answer:
-        "No. Come alone or bring a friend. It’s a partnerwork workshop, and we rotate so everyone gets practice.",
-    },
-    {
-      question: "Can I bring a friend?",
-      answer:
-        "Yes. Each paid ticket includes one free friend who is new to the studio. You must attend together.",
+        "No. Come alone — it’s a partnerwork workshop, and we rotate so everyone gets practice.",
     },
     {
       question: "Where is the class?",
@@ -127,6 +143,10 @@ export const MERENGUE_CONFIG: PopupClassLandingConfig = {
       question: "What time should I arrive?",
       answer: "We recommend arriving 10 to 15 minutes early for check-in.",
     },
-    CANT_MAKE_THIS_WEEK_FAQ,
+    {
+      ...CANT_MAKE_THIS_WEEK_FAQ,
+      answer:
+        "Still reserve your free spot. You’ll get first dibs on the next class so you don’t get sold out again — we hold these several times per month.",
+    },
   ],
 }
