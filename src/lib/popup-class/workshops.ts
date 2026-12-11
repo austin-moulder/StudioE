@@ -81,8 +81,8 @@ export const POPUP_WORKSHOP_CARDS: readonly PopupWorkshopCard[] = [
     name: "Merengue Workshop",
     nameEs: "Taller de Merengue",
     flyer:
-      "https://rnlubphxootnmsurnuvr.supabase.co/storage/v1/object/public/assetsv1/Popups/Merengue_PopUp.png",
-    flyerAlt: "Merengue partnerwork workshop flyer",
+      "https://rnlubphxootnmsurnuvr.supabase.co/storage/v1/object/public/assetsv1/Popups/Merengue_Free.png",
+    flyerAlt: "Merengue workshop flyer — first class free",
     durationLabel: "6:30 PM – 7:30 PM",
     durationLabelEs: "6:30 PM – 7:30 PM",
     schedule: {
