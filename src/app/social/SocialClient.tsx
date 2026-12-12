@@ -19,13 +19,12 @@ import {
   ASSETS,
   BENEFITS,
   FAQS,
-  FRIDAY_THEMES_2026,
   RSVP_FORM,
   SCHEDULE,
+  SOCIAL_CADENCE,
   STEPS,
   TESTIMONIALS,
   VENUE,
-  formatThemeDateLabel,
   getUpcomingFridayInfo,
 } from "@/lib/social/config"
 
@@ -84,6 +83,7 @@ function RsvpCta({ className = "", light = false }: { className?: string; light?
 
 export default function SocialClient() {
   const friday = useMemo(() => getUpcomingFridayInfo(), [])
+  const upcomingSocials = friday.upcoming
   const [openFaq, setOpenFaq] = useState<number | null>(0)
 
   useEffect(() => {
@@ -133,25 +133,24 @@ export default function SocialClient() {
               Your Friday Night Just Got Better.
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
-              Learn your first Latin dance steps for free, then stay for social dancing, music, and
-              good energy at Studio E in Humboldt Park. And be back in bed by 11pm!
+              Last Friday of every month: learn your first Latin dance steps for free, then stay for
+              social dancing, music, and good energy at Studio E in Humboldt Park. And be back in bed
+              by 11pm!
             </p>
 
             <div className="mt-6 space-y-2 text-sm text-white/90 sm:text-base">
+              <p className="flex items-center gap-2 font-semibold text-[#FF7A5A]">
+                <Calendar className="h-4 w-4" aria-hidden />
+                {SOCIAL_CADENCE}
+              </p>
               <p className="flex items-center gap-2 font-semibold">
                 <Calendar className="h-4 w-4 text-[#FF7A5A]" aria-hidden />
-                {friday.isPublic ? friday.dateLabel : `Next public night: ${displayDate}`}
+                Next social: {displayDate}
               </p>
               <p className="flex items-center gap-2 font-semibold text-[#FF7A5A]">
                 <Music3 className="h-4 w-4" aria-hidden />
-                {friday.isPublic ? friday.themeTitle : displayTheme}
+                {displayTheme}
               </p>
-              {!friday.isPublic ? (
-                <p className="rounded-xl border border-amber-300/40 bg-amber-500/15 px-3 py-2 text-sm text-amber-100">
-                  {friday.dateLabel} is a private event — no public social. RSVP for the next open
-                  Friday below.
-                </p>
-              ) : null}
               <p className="flex items-center gap-2">
                 <Clock className="h-4 w-4 text-[#FF7A5A]" aria-hidden />
                 {SCHEDULE.introLabel}
@@ -211,7 +210,7 @@ export default function SocialClient() {
       <section className="px-5 py-12 sm:px-8 sm:py-14" aria-labelledby="benefits-heading">
         <div className="mx-auto max-w-5xl">
           <h2 id="benefits-heading" className="sr-only">
-            Why come to Studio E Fridays
+            Why come to Studio E’s monthly Friday
           </h2>
           <div className="grid gap-4 sm:grid-cols-3">
             {BENEFITS.map((item) => (
@@ -313,55 +312,49 @@ export default function SocialClient() {
         </div>
       </section>
 
-      {/* 6. WEEKLY THEMES */}
-      <section className="px-5 py-12 sm:px-8 sm:py-14" aria-labelledby="themes-heading">
+      {/* 6. UPCOMING MONTHLY SOCIALS */}
+      <section className="px-5 py-12 sm:px-8 sm:py-14" aria-labelledby="upcoming-heading">
         <div className="mx-auto max-w-5xl">
           <h2
-            id="themes-heading"
+            id="upcoming-heading"
             className="text-center font-montserrat text-3xl font-black tracking-tight sm:text-4xl"
           >
-            What’s Coming Up
+            Upcoming Socials
           </h2>
           <p className="mx-auto mt-2 max-w-md text-center text-sm text-stone-600">
-            Friday themes through December — RSVP for the night that fits you.
+            {SOCIAL_CADENCE}. Here are the next six nights.
           </p>
-          <div className="mt-8 flex gap-4 overflow-x-auto pb-2 snap-x snap-mandatory sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-3">
-            {FRIDAY_THEMES_2026.map((theme) => {
-              const isNext = theme.dateKey === friday.dateKey
+          <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {upcomingSocials.map((social, index) => {
+              const isNext = index === 0
               return (
-                <article
-                  key={theme.dateKey}
-                  className={`min-w-[260px] snap-start rounded-2xl border p-5 sm:min-w-0 ${
-                    theme.public
-                      ? isNext
+                <li key={social.dateKey}>
+                  <article
+                    className={`rounded-2xl border p-5 ${
+                      isNext
                         ? "border-[#FF3366] bg-white shadow-md ring-1 ring-[#FF3366]/25"
                         : "border-stone-200 bg-white shadow-sm"
-                      : "border-stone-300 bg-stone-100"
-                  }`}
-                >
-                  <p className="font-montserrat text-[10px] font-bold uppercase tracking-[0.16em] text-[#FF3366]">
-                    {formatThemeDateLabel(theme.dateKey)}
-                    {isNext ? " · This Friday" : ""}
-                  </p>
-                  <h3 className="mt-2 font-montserrat text-lg font-black leading-snug text-stone-900">
-                    {theme.title}
-                  </h3>
-                  {!theme.public ? (
-                    <p className="mt-2 text-sm font-semibold text-stone-500">
-                      {theme.note ?? "Unavailable to the public"}
+                    }`}
+                  >
+                    <p className="font-montserrat text-[10px] font-bold uppercase tracking-[0.16em] text-[#FF3366]">
+                      {social.shortLabel}
+                      {isNext ? " · Next up" : ""}
                     </p>
-                  ) : (
+                    <h3 className="mt-2 font-montserrat text-lg font-black leading-snug text-stone-900">
+                      {social.dateLabel}
+                    </h3>
+                    <p className="mt-1 text-sm text-stone-600">{social.themeTitle}</p>
                     <a
                       href="#rsvp"
                       className="mt-4 inline-flex font-montserrat text-xs font-black uppercase tracking-wide text-[#FF3366] underline-offset-4 hover:underline"
                     >
-                      RSVP for This Friday →
+                      {isNext ? "RSVP for the next social →" : "RSVP for this night →"}
                     </a>
-                  )}
-                </article>
+                  </article>
+                </li>
               )
             })}
-          </div>
+          </ol>
         </div>
       </section>
 
@@ -457,13 +450,13 @@ export default function SocialClient() {
             Make This Friday Different.
           </h2>
           <p className="mx-auto mt-4 max-w-md text-white/90">
-            Your first intro lesson is free with RSVP. Come learn, meet people, and dance with Studio
-            E.
+            {SOCIAL_CADENCE}. Your first intro lesson is free with RSVP. Come learn, meet people, and
+            dance with Studio E.
           </p>
           <ul className="mx-auto mt-6 max-w-sm space-y-2 text-left text-sm text-white/95">
             <li className="flex items-center gap-2">
               <Calendar className="h-4 w-4 shrink-0" aria-hidden />
-              {displayDate}
+              Next social: {displayDate}
             </li>
             <li className="flex items-center gap-2">
               <Music3 className="h-4 w-4 shrink-0" aria-hidden />

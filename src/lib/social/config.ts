@@ -1,8 +1,16 @@
 /**
- * Friday intro lesson + social RSVP landing (/social).
+ * Monthly Friday intro lesson + social RSVP landing (/social).
+ * Socials run on the last Friday of every month.
  */
 
 export const SOCIAL_TIME_ZONE = "America/Chicago" as const
+
+/** First monthly social under the last-Friday cadence. */
+export const FIRST_MONTHLY_SOCIAL_KEY = "2027-01-29" as const
+
+export const SOCIAL_CADENCE = "Last Friday of every month" as const
+
+export const UPCOMING_SOCIALS_COUNT = 6 as const
 
 export const RSVP_FORM = {
   id: "a5zi6OeuMxKDAXasoveA",
@@ -49,20 +57,8 @@ export type FridayTheme = {
   note?: string
 }
 
-/** Fixed 2026 Friday themes for the social calendar. */
-export const FRIDAY_THEMES_2026: readonly FridayTheme[] = [
-  { dateKey: "2026-11-06", title: "Fall Social", public: true },
-  {
-    dateKey: "2026-11-13",
-    title: "Private Event",
-    public: false,
-    note: "No public social this Friday",
-  },
-  { dateKey: "2026-11-20", title: "La Parranda Boricua Social", public: true },
-  { dateKey: "2026-12-04", title: "Bachata & Chill Social", public: true },
-  { dateKey: "2026-12-11", title: "Christmas Music Salsa/Bachata Social", public: true },
-  { dateKey: "2026-12-18", title: "White Elephant/Loteria Social", public: true },
-] as const
+/** Optional named themes for specific monthly socials. */
+export const MONTHLY_SOCIAL_THEMES: readonly FridayTheme[] = [] as const
 
 export const BENEFITS = [
   {
@@ -156,9 +152,14 @@ export const FAQS = [
       "We’ll send you the details so you know exactly what to expect — where to go, when to arrive, and how the night works.",
   },
   {
+    question: "When is the social?",
+    answer:
+      "Studio E socials are on the last Friday of every month. Free intro lesson 7:00–8:00 PM, then social dancing 7:30–10:00 PM.",
+  },
+  {
     question: "Is there a donation?",
     answer:
-      "The first intro lesson is free with RSVP. Friday socials ask for a $10–$25 donation at the door to help pay instructors. Most attendees give $15–$25.",
+      "The first intro lesson is free with RSVP. Monthly Friday socials ask for a $10–$25 donation at the door to help pay instructors. Most attendees give $15–$25.",
   },
 ] as const
 
@@ -199,23 +200,16 @@ function getChicagoParts(date: Date): ChicagoParts {
   }
 }
 
-function addDays(year: number, month: number, day: number, days: number) {
-  const base = new Date(Date.UTC(year, month - 1, day + days))
-  return {
-    year: base.getUTCFullYear(),
-    month: base.getUTCMonth() + 1,
-    day: base.getUTCDate(),
-  }
-}
-
 function toDateKey(year: number, month: number, day: number) {
   return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`
 }
 
-export function getNextFridayParts(now: Date = new Date()) {
-  const today = getChicagoParts(now)
-  const daysUntilFriday = (5 - today.weekday + 7) % 7
-  return addDays(today.year, today.month, today.day, daysUntilFriday)
+/** Last Friday of a calendar month (1-indexed month). */
+export function getLastFridayOfMonth(year: number, month: number) {
+  const lastDay = new Date(Date.UTC(year, month, 0)).getUTCDate()
+  const lastWeekday = new Date(Date.UTC(year, month - 1, lastDay)).getUTCDay()
+  const offset = (lastWeekday - 5 + 7) % 7
+  return { year, month, day: lastDay - offset }
 }
 
 export function formatFridayLabel(year: number, month: number, day: number) {
@@ -225,6 +219,7 @@ export function formatFridayLabel(year: number, month: number, day: number) {
     weekday: "long",
     month: "long",
     day: "numeric",
+    year: "numeric",
   }).format(utc)
 }
 
@@ -232,13 +227,69 @@ export function formatThemeDateLabel(dateKey: string) {
   const [y, m, d] = dateKey.split("-").map(Number)
   return new Intl.DateTimeFormat("en-US", {
     timeZone: "UTC",
+    weekday: "short",
     month: "short",
     day: "numeric",
+    year: "numeric",
   }).format(new Date(Date.UTC(y, m - 1, d, 18, 0, 0)))
 }
 
 export function findTheme(dateKey: string): FridayTheme | null {
-  return FRIDAY_THEMES_2026.find((t) => t.dateKey === dateKey) ?? null
+  return MONTHLY_SOCIAL_THEMES.find((t) => t.dateKey === dateKey) ?? null
+}
+
+export type SocialDateParts = {
+  year: number
+  month: number
+  day: number
+  dateKey: string
+  dateLabel: string
+  shortLabel: string
+  theme: FridayTheme | null
+  themeTitle: string
+}
+
+/** Next `count` last-Friday socials on/after today (Chicago), never before Jan 29, 2027. */
+export function getUpcomingMonthlySocials(
+  count: number = UPCOMING_SOCIALS_COUNT,
+  now: Date = new Date()
+): SocialDateParts[] {
+  const today = getChicagoParts(now)
+  const todayKey = toDateKey(today.year, today.month, today.day)
+  const floorKey = FIRST_MONTHLY_SOCIAL_KEY
+
+  let year = today.year
+  let month = today.month
+  if (todayKey < floorKey) {
+    year = 2027
+    month = 1
+  }
+
+  const results: SocialDateParts[] = []
+  // Scan enough months to fill `count` (safety cap avoids infinite loops).
+  for (let i = 0; i < count + 24 && results.length < count; i += 1) {
+    const fri = getLastFridayOfMonth(year, month)
+    const dateKey = toDateKey(fri.year, fri.month, fri.day)
+    if (dateKey >= todayKey && dateKey >= floorKey) {
+      const theme = findTheme(dateKey)
+      results.push({
+        year: fri.year,
+        month: fri.month,
+        day: fri.day,
+        dateKey,
+        dateLabel: formatFridayLabel(fri.year, fri.month, fri.day),
+        shortLabel: formatThemeDateLabel(dateKey),
+        theme,
+        themeTitle: theme?.title ?? "Monthly Friday Social",
+      })
+    }
+    month += 1
+    if (month > 12) {
+      month = 1
+      year += 1
+    }
+  }
+  return results
 }
 
 export type UpcomingFridayInfo = {
@@ -250,7 +301,9 @@ export type UpcomingFridayInfo = {
   theme: FridayTheme | null
   isPublic: boolean
   themeTitle: string
-  /** Next public Friday on/after this date (for private weeks). */
+  cadence: typeof SOCIAL_CADENCE
+  upcoming: SocialDateParts[]
+  /** Kept for older call sites; unused under monthly cadence. */
   nextPublic: {
     dateKey: string
     dateLabel: string
@@ -259,34 +312,45 @@ export type UpcomingFridayInfo = {
 }
 
 export function getUpcomingFridayInfo(now: Date = new Date()): UpcomingFridayInfo {
-  const fri = getNextFridayParts(now)
-  const dateKey = toDateKey(fri.year, fri.month, fri.day)
-  const theme = findTheme(dateKey)
-  const isPublic = theme ? theme.public : true
-  const themeTitle = theme?.title ?? "Friday Social"
-
-  let nextPublic: UpcomingFridayInfo["nextPublic"] = null
-  if (!isPublic) {
-    const upcoming = FRIDAY_THEMES_2026.find((t) => t.public && t.dateKey > dateKey)
-    if (upcoming) {
-      const [y, m, d] = upcoming.dateKey.split("-").map(Number)
-      nextPublic = {
-        dateKey: upcoming.dateKey,
-        dateLabel: formatFridayLabel(y, m, d),
-        theme: upcoming,
-      }
+  const upcoming = getUpcomingMonthlySocials(UPCOMING_SOCIALS_COUNT, now)
+  const next = upcoming[0]
+  if (!next) {
+    // Fallback should never hit once floor dates exist.
+    const fri = getLastFridayOfMonth(2027, 1)
+    return {
+      dateKey: toDateKey(fri.year, fri.month, fri.day),
+      year: fri.year,
+      month: fri.month,
+      day: fri.day,
+      dateLabel: formatFridayLabel(fri.year, fri.month, fri.day),
+      theme: null,
+      isPublic: true,
+      themeTitle: "Monthly Friday Social",
+      cadence: SOCIAL_CADENCE,
+      upcoming: [],
+      nextPublic: null,
     }
   }
 
+  const isPublic = next.theme ? next.theme.public : true
   return {
-    dateKey,
-    year: fri.year,
-    month: fri.month,
-    day: fri.day,
-    dateLabel: formatFridayLabel(fri.year, fri.month, fri.day),
-    theme,
+    dateKey: next.dateKey,
+    year: next.year,
+    month: next.month,
+    day: next.day,
+    dateLabel: next.dateLabel,
+    theme: next.theme,
     isPublic,
-    themeTitle,
-    nextPublic,
+    themeTitle: next.themeTitle,
+    cadence: SOCIAL_CADENCE,
+    upcoming,
+    nextPublic: null,
   }
+}
+
+/** @deprecated Use getUpcomingMonthlySocials — kept for any stray imports. */
+export function getNextFridayParts(now: Date = new Date()) {
+  const next = getUpcomingMonthlySocials(1, now)[0]
+  if (!next) return getLastFridayOfMonth(2027, 1)
+  return { year: next.year, month: next.month, day: next.day }
 }
