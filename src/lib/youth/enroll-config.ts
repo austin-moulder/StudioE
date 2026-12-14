@@ -2,8 +2,6 @@
  * Post-checkout youth enrollment — collect child info after FastPay signup.
  */
 
-import { NEXT_BILLING, YOUTH_START } from "@/lib/youth/config"
-
 export const META_PIXEL_ID = "1976276599649833" as const
 
 export const ENROLL_FORM = {
@@ -24,10 +22,11 @@ export function getEnrollCopy(_now: Date = new Date()) {
     nextSteps: [
       "Submit the enrollment form below for each child",
       "You’ll get a text confirming enrollment",
-      "Free unlimited youth classes for the rest of 2026 · Tuesday–Thursday at Studio E",
-      `Your $89 deposit is applied to ${YOUTH_START.label} · next charge ${NEXT_BILLING.label} (Bronze or Gold)`,
+      "Youth classes Tuesday–Thursday, 5:15–6:15 PM at Studio E",
+      "You’re on Bronze or Gold with the in-class discounted rate",
     ],
-    rollingAdmissionNote: `Free classes for the rest of 2026 while we build—small groups and personalized attention. Your $89 deposit applies to ${YOUTH_START.label}. You won’t be charged again until ${NEXT_BILLING.label}.`,
+    rollingAdmissionNote:
+      "Welcome to the program. Complete enrollment so we can place your child in the right age group and get them dancing right away.",
     footerNote: "Studio E · 2657 W Division St, Chicago, IL",
   }
 }

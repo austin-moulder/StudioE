@@ -3,19 +3,19 @@ import Script from "next/script"
 import GoogleTag from "@/components/analytics/GoogleTag"
 import {
   ASSETS,
-  formatYouthStartLabel,
   META_PIXEL_ID,
   PROGRAM,
-  YOUTH_START,
 } from "@/lib/youth/config"
 import YouthClient from "./YouthClient"
 
 export const metadata: Metadata = {
   title: "Chicago Latin Dance Youth Program",
-  description: `After-school Latin dance for ages 5–17, Tuesday–Thursday 5:15–6:15 PM (split into two groups). $89 deposit applied to January 2027. Free unlimited classes for the rest of 2026. Next charge February 2, 2027.`,
+  description:
+    "After-school Latin dance for ages 5–17, Tuesday–Thursday 5:15–6:15 PM (split into two groups). First class free—unlock a massive discount when you sign up for Bronze or Gold during that class.",
   openGraph: {
     title: "Chicago Latin Dance Youth Program | Studio E",
-    description: `Free youth classes for the rest of 2026. $89 deposit applied to ${YOUTH_START.label}. Next charge February 2, 2027.`,
+    description:
+      "First youth class free. Sign up for Bronze or Gold during class and unlock a massive discount at Studio E in Humboldt Park.",
     url: "https://www.joinstudioe.com/youth",
     type: "website",
     images: [
@@ -59,9 +59,9 @@ export default function YouthPage() {
       </noscript>
       <YouthClient />
       <p className="sr-only">
-        {PROGRAM.name} at {PROGRAM.venueName}, {PROGRAM.addressLine}, {PROGRAM.cityLine}. Classes
-        start {formatYouthStartLabel()}. Tuesday through Thursday, 5:15–6:15 PM. Ages 5–17
-        in two groups.
+        {PROGRAM.name} at {PROGRAM.venueName}, {PROGRAM.addressLine}, {PROGRAM.cityLine}. First
+        class free. Tuesday through Thursday, 5:15–6:15 PM. Ages 5–17 in two groups. Choose
+        Bronze or Gold during class to unlock a massive discount.
       </p>
     </>
   )

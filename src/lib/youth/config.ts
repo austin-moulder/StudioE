@@ -1,15 +1,15 @@
 /**
  * Chicago Latin Dance Youth Program landing.
  * Primary conversion: Youth Program Info Request form.
- * Secondary: $89 deposit (applied to January 2027). Free unlimited classes
- * for the rest of 2026. Next charge February 2, 2027 (Bronze or Gold).
+ * Secondary: First class free — unlock a massive discount when you
+ * sign up for Bronze or Gold during that class.
  */
 
 export const META_PIXEL_ID = "1976276599649833" as const
 
 export const YOUTH_TIME_ZONE = "America/Chicago" as const
 
-/** Deposit applied to January 2027; next billing decision Feb 2, 2027. */
+/** @deprecated Prefer rolling first-class-free enrollment. */
 export const YOUTH_START = {
   year: 2027,
   month: 1,
@@ -19,12 +19,7 @@ export const YOUTH_START = {
   yearLabel: "2027",
 } as const
 
-export const NEXT_BILLING = {
-  label: "February 2, 2027",
-  short: "Feb 2, 2027",
-} as const
-
-/** @deprecated Prefer YOUTH_START — kept for callers that still expect a Date. */
+/** @deprecated Prefer getYouthStartMonday only for legacy callers. */
 export function getYouthStartMonday(_now: Date = new Date()): Date {
   return new Date(Date.UTC(YOUTH_START.year, YOUTH_START.month - 1, YOUTH_START.day, 18, 0, 0))
 }
@@ -65,7 +60,7 @@ export const HERO_FACTS = [
 export const HERO_TAGS = [
   "Beginner-friendly",
   "No partner required",
-  "Free classes for the rest of 2026",
+  "First class free",
 ] as const
 
 export const AGE_GROUPS = [
@@ -101,20 +96,14 @@ export const AGE_GROUPS = [
   },
 ] as const
 
-/** Single FastPay link for the $89 youth deposit. */
-export const DEPOSIT_URL =
-  "https://link.fastpaydirect.com/payment-link/6af20709d4cfb789aef228d4" as const
-
-export const DEPOSIT = {
-  price: 89,
-  covers: "January 2027",
-  href: DEPOSIT_URL,
-  freePreviewHeadline: "Free classes for the rest of 2026",
-  freePreviewNote:
-    "Pay an $89 deposit now—applied to January 2027. From today through the end of 2026, your child gets unlimited youth classes free while we build the program. That means really small class sizes and personalized attention. You will not be charged again until February 2, 2027, when you can choose the Bronze or Gold plan.",
+/** Offer: first class free, then choose a plan in class for the discounted rate. */
+export const OFFER = {
+  headline: "First Class Free",
+  subheadline: "Unlock a massive discount when you sign up during class",
+  note: "Bring your child to their first youth class on us. If you enroll in Bronze or Gold during that class, you lock in the discounted plan rate.",
 } as const
 
-/** Plans parents choose starting February 2, 2027 — not charged at deposit. */
+/** Plans parents choose — discounted rates unlock when signing up during the free first class. */
 export const PLANS = [
   {
     id: "bronze",
@@ -123,6 +112,8 @@ export const PLANS = [
     price: 89,
     cadence: "every 4 weeks",
     frequency: "1 class per week",
+    href: "https://link.fastpaydirect.com/payment-link/6ab3f511baea3cadef54ed93",
+    cta: "Choose Youth Bronze",
     includes: [
       "1 class per week",
       "Monthly billing every 4 weeks",
@@ -139,6 +130,8 @@ export const PLANS = [
     cadence: "every 4 weeks",
     frequency: "2 classes per week",
     featured: true,
+    href: "https://link.fastpaydirect.com/payment-link/6ab3f553baea3cadef54ed96",
+    cta: "Choose Youth Gold",
     includes: [
       "2 classes per week",
       "Monthly billing every 4 weeks",
@@ -156,12 +149,13 @@ export const CONTACT_FORM = {
 } as const
 
 export const COPY = {
-  announcement: `FREE CLASSES FOR THE REST OF 2026 · $89 DEPOSIT → JAN 2027 · NEXT CHARGE ${NEXT_BILLING.short.toUpperCase()}`,
+  announcement:
+    "FIRST CLASS FREE · UNLOCK A MASSIVE DISCOUNT WHEN YOU SIGN UP IN CLASS",
   heroHeadline: "Give Your Child a Place to Move, Make Friends, and Grow.",
   heroSubheadline:
     "Beginner-friendly Latin dance classes for kids and teens in Humboldt Park, with flexible Tuesday–Thursday scheduling and age-appropriate instruction.",
   primaryCta: "Get Youth Program Details",
-  secondaryCta: "Enroll With the $89 Deposit",
+  secondaryCta: "See Plans & Free First Class",
   formHeadline: "Youth Program Info Request",
   formBody:
     "Have questions about age groups, schedules, or getting started? Leave your information and we’ll text or call you shortly.",
@@ -169,13 +163,15 @@ export const COPY = {
   offerBody:
     "Ages 5–17 meet Tuesday–Thursday from 5:15–6:15 PM. We split into two age-appropriate groups in the same time slot.",
   howHeadline: "How It Works",
-  howBody: "Start with a short form. We’ll help you choose the right fit.",
-  pricingHeadline: "Free for the Rest of 2026",
+  howBody: "Try a class free. Lock in the discount when you enroll in person.",
+  pricingHeadline: "First Class Free",
   pricingBody:
-    "Parents pay an $89 deposit for their child, applied to January 2027. Between now and then, your child has unlimited access to youth classes—for free—while we build the program. Expect really small class sizes and personalized attention.",
-  pricingNote: `You will not be charged again until ${NEXT_BILLING.label}, when you can decide to continue on the Gold or Bronze plan.`,
-  plansHeadline: "Plans starting February 2027",
-  plansBody: `On ${NEXT_BILLING.label}, choose Bronze (1×/week) or Gold (2×/week). Until then, the $89 deposit is all you pay.`,
+    "Your child’s first youth class is on us. During that class, you can enroll in Bronze or Gold and unlock a massive discount off the regular plan rate.",
+  pricingNote:
+    "Choose the plan that fits your schedule—1 class per week or 2. Discounted pricing is available when you sign up during the free first class.",
+  plansHeadline: "Choose Bronze or Gold",
+  plansBody:
+    "Sign up during your free first class to unlock the discounted rates below.",
   trustHeadline: "What Parents Want to Know",
   finalHeadline: "Still Have Questions?",
   finalBody:
@@ -191,24 +187,24 @@ export const HOW_IT_WORKS = [
   },
   {
     step: "2",
-    title: "Speak with Studio E",
-    body: "We’ll talk through age group, schedule, and what fits your child best.",
+    title: "Bring your child to class",
+    body: "Their first youth class is free—come Tuesday, Wednesday, or Thursday from 5:15–6:15 PM.",
   },
   {
     step: "3",
-    title: "Pay the $89 deposit",
-    body: "Your deposit is applied to January 2027. Free unlimited youth classes for the rest of 2026 while we build—small groups, personalized attention.",
+    title: "Sign up during class",
+    body: "Enroll in Bronze or Gold while you’re there and unlock a massive discount on the plan rate.",
   },
   {
     step: "4",
-    title: "Choose Bronze or Gold later",
-    body: `No charge again until ${NEXT_BILLING.label}. Then decide whether to continue on Bronze or Gold.`,
+    title: "Keep dancing",
+    body: "Your child continues on a flexible monthly plan with make-up options across Tuesday–Thursday.",
   },
 ] as const
 
 export const TRUST_POINTS = [
-  "Free unlimited classes for the rest of 2026",
-  "Small class sizes & personalized attention while we build",
+  "First class free",
+  "Massive discount when you enroll during that class",
   "Age-appropriate instruction",
   "Beginner-friendly · consent & respectful partnering",
   "Flexible Tuesday–Thursday scheduling",
@@ -246,33 +242,29 @@ export const FAQS = [
       "Make the class up later that same week or the following week on another Tuesday, Wednesday, or Thursday.",
   },
   {
-    question: "What does the deposit cover?",
+    question: "Is the first class really free?",
     answer:
-      "The $89 deposit is applied to January 2027. For the rest of 2026, your child gets unlimited youth classes free while we build the program—small class sizes and personalized attention.",
+      "Yes. Your child’s first youth class is free. During that class, you can enroll in Bronze or Gold and unlock a massive discount on the regular plan rate.",
   },
   {
-    question: "Are classes really free for the rest of 2026?",
+    question: "How do I unlock the discount?",
     answer:
-      "Yes. After the $89 deposit, there is no additional charge until February 2, 2027. Between now and then, attendance is unlimited and free.",
+      "Sign up for the Bronze or Gold plan during your child’s free first class. That’s when the discounted rates are available.",
   },
   {
-    question: "When will I be charged again?",
-    answer: `Not until ${NEXT_BILLING.label}. Then you can choose the Bronze plan ($89 every 4 weeks, 1 class/week) or the Gold plan ($124 every 4 weeks, 2 classes/week).`,
-  },
-  {
-    question: "What is the monthly price after the deposit?",
+    question: "What’s the difference between Bronze and Gold?",
     answer:
-      "Nothing until February 2, 2027. Starting then, Bronze is $89 every 4 weeks (1 class/week) and Gold is $124 every 4 weeks (2 classes/week).",
+      "Bronze is 1 class per week at $89 every 4 weeks (regularly $119). Gold is 2 classes per week at $124 every 4 weeks (regularly $169).",
   },
   {
     question: "Is there a long-term commitment?",
     answer:
-      "No. After February 2027, plans are monthly—every 4 weeks is one session. There is no 16-week lock-in.",
+      "No. Plans are monthly—every 4 weeks is one session. There is no 16-week lock-in.",
   },
   {
     question: "How does enrollment work?",
     answer:
-      "Most parents start by submitting the info form so we can help with age group and schedule. If you’re ready now, pay the $89 deposit, then complete a short enrollment form for each child.",
+      "Most parents start by submitting the info form so we can help with age group and schedule. Then bring your child to their free first class and enroll in Bronze or Gold while you’re there to lock in the discount.",
   },
   {
     question: "What should my child wear?",

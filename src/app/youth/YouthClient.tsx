@@ -11,12 +11,11 @@ import {
   ASSETS,
   CONTACT_FORM,
   COPY,
-  DEPOSIT,
   FAQS,
   HERO_FACTS,
   HERO_TAGS,
   HOW_IT_WORKS,
-  NEXT_BILLING,
+  OFFER,
   PLANS,
   PROGRAM,
   TRUST_POINTS,
@@ -274,7 +273,7 @@ export default function YouthClient() {
               onClick={() => scrollToId("pricing")}
               className="font-semibold text-[#FF3366] underline underline-offset-2"
             >
-              Enroll with the ${DEPOSIT.price} deposit
+              See first class free &amp; plans
             </button>
             .
           </p>
@@ -406,7 +405,7 @@ export default function YouthClient() {
         </div>
       </section>
 
-      {/* Enrollment — deposit + free rest of year */}
+      {/* Enrollment — first class free + Bronze / Gold */}
       <section
         id="pricing"
         className="scroll-mt-24 bg-[#1C1410] px-4 py-14 text-white sm:px-6 sm:py-16"
@@ -414,7 +413,7 @@ export default function YouthClient() {
       >
         <div className="mx-auto max-w-3xl">
           <p className="text-center font-montserrat text-xs font-bold uppercase tracking-[0.22em] text-[#E8C97A]">
-            {DEPOSIT.freePreviewHeadline}
+            {OFFER.subheadline}
           </p>
           <h2
             id="pricing-heading"
@@ -431,18 +430,16 @@ export default function YouthClient() {
 
           <div className="mx-auto mt-8 max-w-md rounded-2xl border border-[#FF3366]/40 bg-white/5 p-6 text-center">
             <p className="font-montserrat text-xs font-bold uppercase tracking-[0.18em] text-[#FF7A5A]">
-              Today
+              Start here
             </p>
-            <p className="mt-2 font-montserrat text-5xl font-black">${DEPOSIT.price}</p>
-            <p className="mt-1 text-sm text-white/75">
-              Deposit applied to {DEPOSIT.covers}
-            </p>
+            <p className="mt-2 font-montserrat text-4xl font-black sm:text-5xl">{OFFER.headline}</p>
+            <p className="mt-3 text-sm leading-relaxed text-white/80">{OFFER.note}</p>
             <ul className="mt-5 space-y-2 text-left text-sm text-white/80">
               {[
-                "Unlimited youth classes free for the rest of 2026",
-                "Small class sizes & personalized attention while we build",
-                `No charge again until ${NEXT_BILLING.label}`,
-                "Then choose Bronze or Gold",
+                "First youth class is completely free",
+                "Unlock a massive discount when you enroll in class",
+                "Choose Bronze (1×/week) or Gold (2×/week)",
+                "Flexible make-ups across Tuesday–Thursday",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2.5">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#E8C97A]" aria-hidden />
@@ -450,22 +447,6 @@ export default function YouthClient() {
                 </li>
               ))}
             </ul>
-            <a
-              href={DEPOSIT.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() =>
-                trackMeta("InitiateCheckout", {
-                  content_name: `${PROGRAM.name} — Deposit`,
-                  value: DEPOSIT.price,
-                  currency: "USD",
-                  placement: "youth_deposit",
-                })
-              }
-              className={`mt-8 ${primaryCtaClass}`}
-            >
-              {COPY.secondaryCta}
-            </a>
           </div>
 
           <h3 className="mt-14 text-center font-montserrat text-2xl font-black tracking-tight">
@@ -507,7 +488,7 @@ export default function YouthClient() {
                   </span>
                 </div>
                 <p className={`mt-2 text-xs ${plan.featured ? "text-stone-500" : "text-white/55"}`}>
-                  Starts {NEXT_BILLING.label} · not charged at deposit
+                  Discounted rate when you sign up during your free first class
                 </p>
                 <ul className="mt-6 flex-1 space-y-2.5">
                   {plan.includes.map((item) => (
@@ -527,27 +508,31 @@ export default function YouthClient() {
                     </li>
                   ))}
                 </ul>
+                <a
+                  href={plan.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackMeta("InitiateCheckout", {
+                      content_name: `${PROGRAM.name} — ${plan.name}`,
+                      value: plan.price,
+                      currency: "USD",
+                      placement: `youth_${plan.id}`,
+                    })
+                  }
+                  className={`mt-8 ${
+                    plan.featured
+                      ? primaryCtaClass
+                      : "inline-flex w-full items-center justify-center rounded-2xl border-2 border-white/70 bg-transparent px-6 py-3.5 text-center font-montserrat text-sm font-black uppercase tracking-wide text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#1C1410] sm:text-base"
+                  }`}
+                >
+                  {plan.cta}
+                </a>
               </article>
             ))}
           </div>
 
           <div className="mx-auto mt-10 flex max-w-md flex-col gap-3">
-            <a
-              href={DEPOSIT.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() =>
-                trackMeta("InitiateCheckout", {
-                  content_name: `${PROGRAM.name} — Deposit`,
-                  value: DEPOSIT.price,
-                  currency: "USD",
-                  placement: "youth_deposit_after_plans",
-                })
-              }
-              className={primaryCtaClass}
-            >
-              {COPY.secondaryCta}
-            </a>
             <button
               type="button"
               onClick={() => scrollToId("contact")}
