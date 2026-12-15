@@ -70,7 +70,7 @@ export async function GET(request: NextRequest) {
 
 /**
  * Start (or resume) a 10-minute Partner Event Pass reservation.
- * First Claim click creates the timer. Refresh keeps the same window.
+ * Called on page load. Refresh keeps the same window.
  * Once expired, the same browser cannot restart the $49 rate.
  */
 export async function POST(request: NextRequest) {

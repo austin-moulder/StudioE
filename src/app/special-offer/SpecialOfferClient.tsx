@@ -7,7 +7,6 @@ import { Check, ChevronDown, MapPin } from "lucide-react"
 import StudioELogo from "@/components/StudioELogo"
 import { buildPopupCheckoutUrl } from "@/lib/popup-class/types"
 import {
-  BEGINNER_SCHEDULE,
   BENEFITS,
   COPY,
   DEAL,
@@ -70,24 +69,20 @@ function ReservationTimer({
 function ClaimButton({
   label,
   onClick,
-  disabled,
-  loading,
   variant = "primary",
 }: {
   label: string
   onClick: () => void
-  disabled?: boolean
-  loading?: boolean
   variant?: "primary" | "light"
 }) {
   const className =
     variant === "light"
-      ? "mx-auto flex w-full max-w-md items-center justify-center rounded-2xl bg-white px-6 py-4 font-montserrat text-base font-black uppercase tracking-wide text-[#8B1538] transition hover:bg-white/95 disabled:cursor-not-allowed disabled:opacity-50"
+      ? "mx-auto flex w-full max-w-md items-center justify-center rounded-2xl bg-white px-6 py-4 font-montserrat text-base font-black uppercase tracking-wide text-[#8B1538] transition hover:bg-white/95"
       : ctaClass
 
   return (
-    <button type="button" onClick={onClick} disabled={disabled || loading} className={className}>
-      {loading ? "Reserving…" : label}
+    <button type="button" onClick={onClick} className={className}>
+      {label}
     </button>
   )
 }
@@ -98,8 +93,6 @@ export default function SpecialOfferClient() {
   const [expiresAt, setExpiresAt] = useState<number | null>(null)
   const [remainingMs, setRemainingMs] = useState(0)
   const [checkoutSrc, setCheckoutSrc] = useState<string | null>(null)
-  const [claiming, setClaiming] = useState(false)
-  const [hydrated, setHydrated] = useState(false)
   const [waitlistName, setWaitlistName] = useState("")
   const [waitlistEmail, setWaitlistEmail] = useState("")
   const [waitlistPhone, setWaitlistPhone] = useState("")
@@ -116,6 +109,7 @@ export default function SpecialOfferClient() {
     setRemainingMs(data.remainingMs)
   }, [])
 
+  // Start (or resume) the 10-minute reservation as soon as the page loads.
   useEffect(() => {
     trackMeta("ViewContent", {
       content_name: DEAL.name,
@@ -127,14 +121,15 @@ export default function SpecialOfferClient() {
     let cancelled = false
     ;(async () => {
       try {
-        const res = await fetch("/api/special-offer/reserve", { method: "GET", cache: "no-store" })
+        const res = await fetch("/api/special-offer/reserve", {
+          method: "POST",
+          cache: "no-store",
+        })
         if (!res.ok || cancelled) return
         const data = (await res.json()) as ReservationResponse
         if (!cancelled) applyReservation(data)
       } catch {
-        /* keep idle */
-      } finally {
-        if (!cancelled) setHydrated(true)
+        /* keep idle until retry / refresh */
       }
     })()
 
@@ -176,40 +171,22 @@ export default function SpecialOfferClient() {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" })
   }, [])
 
-  const claimPass = useCallback(
-    async (placement: string) => {
+  const goCheckout = useCallback(
+    (placement: string) => {
       if (status === "expired") {
         scrollToId("waitlist")
         return
       }
 
-      setClaiming(true)
-      try {
-        const res = await fetch("/api/special-offer/reserve", {
-          method: "POST",
-          cache: "no-store",
-        })
-        const data = (await res.json()) as ReservationResponse
-        applyReservation(data)
-
-        if (data.status === "active") {
-          trackMeta("InitiateCheckout", {
-            content_name: DEAL.name,
-            value: DEAL.price,
-            currency: "USD",
-            placement,
-          })
-          scrollToId("checkout")
-        } else if (data.status === "expired") {
-          scrollToId("waitlist")
-        }
-      } catch {
-        /* stay on page */
-      } finally {
-        setClaiming(false)
-      }
+      trackMeta("InitiateCheckout", {
+        content_name: DEAL.name,
+        value: DEAL.price,
+        currency: "USD",
+        placement,
+      })
+      scrollToId("checkout")
     },
-    [applyReservation, scrollToId, status]
+    [scrollToId, status]
   )
 
   const submitWaitlist = useCallback(
@@ -248,14 +225,12 @@ export default function SpecialOfferClient() {
 
   const isExpired = status === "expired"
   const canCheckout = status === "active" && remainingMs > 0
-  const claimDisabled = claiming || !hydrated
 
   return (
     <div
       className="min-h-screen scroll-smooth bg-[#1C1410] pb-24 text-white antialiased sm:pb-0"
       style={{ ["--popup-accent" as string]: "#FF3366" }}
     >
-      {/* Minimal landing chrome — QR / partner-event friendly */}
       <div className="border-b border-white/10 bg-[#1C1410]/95 px-4 py-3 backdrop-blur sm:px-6">
         <div className="mx-auto flex max-w-xl items-center justify-between gap-3">
           <Link href="/" className="flex items-center gap-2" aria-label="Studio E home">
@@ -268,7 +243,6 @@ export default function SpecialOfferClient() {
         </div>
       </div>
 
-      {/* 1. Hero */}
       <header className="relative isolate overflow-hidden">
         <Image
           src={PHOTOS[0]}
@@ -322,20 +296,11 @@ export default function SpecialOfferClient() {
                 </p>
                 <p className="mx-auto mt-2 max-w-sm text-sm text-white/75">{COPY.expiredBody}</p>
                 <div className="mt-5">
-                  <ClaimButton
-                    label={COPY.waitlistCta}
-                    onClick={() => scrollToId("waitlist")}
-                    variant="primary"
-                  />
+                  <ClaimButton label={COPY.waitlistCta} onClick={() => scrollToId("waitlist")} />
                 </div>
               </div>
             ) : (
-              <ClaimButton
-                label={COPY.primaryCta}
-                onClick={() => claimPass("hero")}
-                disabled={claimDisabled}
-                loading={claiming}
-              />
+              <ClaimButton label={COPY.primaryCta} onClick={() => goCheckout("hero")} />
             )}
           </div>
           <p className="mx-auto mt-4 max-w-sm text-center text-xs leading-relaxed text-white/55">
@@ -344,7 +309,6 @@ export default function SpecialOfferClient() {
         </div>
       </header>
 
-      {/* 2. Benefits */}
       <section
         className="border-t border-white/10 px-4 py-14 sm:px-6"
         aria-labelledby="benefits-heading"
@@ -375,7 +339,6 @@ export default function SpecialOfferClient() {
         </div>
       </section>
 
-      {/* 3. How it works */}
       <section
         className="border-t border-white/10 bg-[#14100E] px-4 py-14 sm:px-6"
         aria-labelledby="how-heading"
@@ -404,17 +367,11 @@ export default function SpecialOfferClient() {
             ))}
           </ol>
 
-          {/* CTA #2 */}
           <div className="mt-10">
             {isExpired ? (
               <ClaimButton label={COPY.waitlistCta} onClick={() => scrollToId("waitlist")} />
             ) : (
-              <ClaimButton
-                label={COPY.midCta}
-                onClick={() => claimPass("how_it_works")}
-                disabled={claimDisabled}
-                loading={claiming}
-              />
+              <ClaimButton label={COPY.midCta} onClick={() => goCheckout("how_it_works")} />
             )}
           </div>
           {canCheckout ? (
@@ -425,44 +382,20 @@ export default function SpecialOfferClient() {
         </div>
       </section>
 
-      {/* 4. Beginner schedule */}
       <section
         className="border-t border-white/10 px-4 py-14 sm:px-6"
         aria-labelledby="schedule-heading"
       >
-        <div className="mx-auto max-w-xl">
+        <div className="mx-auto max-w-md">
           <h2
             id="schedule-heading"
             className="text-center font-montserrat text-3xl font-black tracking-tight sm:text-4xl"
           >
             {COPY.scheduleHeadline}
           </h2>
-          <p className="mx-auto mt-3 max-w-md text-center text-base text-white/75">
+          <p className="mx-auto mt-3 max-w-sm text-center text-base text-white/75">
             {COPY.scheduleBody}
           </p>
-          <div className="mt-8 space-y-3">
-            {BEGINNER_SCHEDULE.map((row) => (
-              <div
-                key={row.day}
-                className="rounded-xl border border-white/10 bg-white/5 px-4 py-3.5"
-              >
-                <p className="font-montserrat text-xs font-bold uppercase tracking-[0.16em] text-[#FF7A5A]">
-                  {row.day}
-                </p>
-                <ul className="mt-2 space-y-1.5">
-                  {row.slots.map((slot) => (
-                    <li
-                      key={`${row.day}-${slot.time}-${slot.label}`}
-                      className="flex items-baseline justify-between gap-3 text-sm"
-                    >
-                      <span className="font-semibold text-white">{slot.label}</span>
-                      <span className="shrink-0 tabular-nums text-white/65">{slot.time}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
           <div className="mt-8 overflow-hidden rounded-2xl border border-white/15 bg-white">
             <Image
               src={SCHEDULE_IMAGE}
@@ -470,13 +403,12 @@ export default function SpecialOfferClient() {
               width={2550}
               height={3300}
               className="h-auto w-full"
-              sizes="(max-width: 640px) 100vw, 36rem"
+              sizes="(max-width: 640px) 100vw, 28rem"
             />
           </div>
         </div>
       </section>
 
-      {/* 5. Testimonials with photos */}
       <section
         className="border-t border-white/10 bg-[#14100E] px-4 py-14 sm:px-6"
         aria-labelledby="testimonials-heading"
@@ -522,7 +454,6 @@ export default function SpecialOfferClient() {
         </div>
       </section>
 
-      {/* 6. FAQ */}
       <section
         className="border-t border-white/10 px-4 py-14 sm:px-6"
         aria-labelledby="faq-heading"
@@ -563,23 +494,16 @@ export default function SpecialOfferClient() {
             })}
           </div>
 
-          {/* CTA #3 */}
           <div className="mt-10">
             {isExpired ? (
               <ClaimButton label={COPY.waitlistCta} onClick={() => scrollToId("waitlist")} />
             ) : (
-              <ClaimButton
-                label={COPY.primaryCta}
-                onClick={() => claimPass("faq")}
-                disabled={claimDisabled}
-                loading={claiming}
-              />
+              <ClaimButton label={COPY.primaryCta} onClick={() => goCheckout("faq")} />
             )}
           </div>
         </div>
       </section>
 
-      {/* 8. Final scarcity CTA */}
       <section className="border-t border-white/10 bg-gradient-to-br from-[#FF3366] via-[#8B1538] to-[#1C1410] px-4 py-16 sm:px-6">
         <div className="mx-auto max-w-xl text-center">
           <p className="font-montserrat text-[11px] font-bold uppercase tracking-[0.22em] text-white/80">
@@ -604,9 +528,7 @@ export default function SpecialOfferClient() {
             ) : (
               <ClaimButton
                 label={COPY.primaryCta}
-                onClick={() => claimPass("final")}
-                disabled={claimDisabled}
-                loading={claiming}
+                onClick={() => goCheckout("final")}
                 variant="light"
               />
             )}
@@ -615,7 +537,6 @@ export default function SpecialOfferClient() {
         </div>
       </section>
 
-      {/* Checkout — only while reservation is active */}
       {canCheckout ? (
         <section
           id="checkout"
@@ -644,7 +565,7 @@ export default function SpecialOfferClient() {
                   src={checkoutSrc}
                   title={`${DEAL.name} checkout`}
                   className="block min-h-[820px] w-full border-0 bg-white"
-                  loading="lazy"
+                  loading="eager"
                   allow="payment *"
                 />
               ) : (
@@ -671,7 +592,6 @@ export default function SpecialOfferClient() {
         </section>
       ) : null}
 
-      {/* Expired waitlist */}
       {isExpired ? (
         <section
           id="waitlist"
@@ -764,7 +684,6 @@ export default function SpecialOfferClient() {
         <p className="mt-2 leading-relaxed">{COPY.noRecurringNote}</p>
       </footer>
 
-      {/* Sticky mobile CTA */}
       {!isExpired ? (
         <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#1C1410]/95 p-3 backdrop-blur sm:hidden">
           {canCheckout ? (
@@ -774,9 +693,7 @@ export default function SpecialOfferClient() {
           ) : null}
           <ClaimButton
             label={canCheckout ? COPY.checkoutCta : COPY.stickyCta}
-            onClick={() => claimPass("sticky")}
-            disabled={claimDisabled}
-            loading={claiming}
+            onClick={() => goCheckout("sticky")}
           />
         </div>
       ) : (

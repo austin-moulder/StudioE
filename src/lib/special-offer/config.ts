@@ -60,9 +60,8 @@ export const COPY = {
   waitlistSuccess: "You’re on the list. We’ll text or email you about the next offer.",
   benefitsHeadline: "What You Get",
   howHeadline: "How It Works",
-  scheduleHeadline: "Beginner Classes You Can Use",
-  scheduleBody:
-    "Your pass covers unlimited Studio E classes for 14 consecutive days. These beginner-friendly sessions are a great place to start.",
+  scheduleHeadline: "Class Schedule",
+  scheduleBody: "Your pass covers unlimited Studio E classes for 14 consecutive days.",
   testimonialsHeadline: "What Dancers Say",
   testimonialsBody: "Real Studio E students — many started as complete beginners.",
   faqHeadline: "FAQ",
@@ -96,7 +95,7 @@ export const BENEFITS = [
 export const STEPS = [
   {
     title: "Claim the pass",
-    body: "Pay $49 one time on this page. Your Partner Event Pass is reserved for 10 minutes once you click Claim.",
+    body: "Pay $49 one time on this page before your 10-minute reservation ends.",
   },
   {
     title: "Book your first class",
@@ -105,39 +104,6 @@ export const STEPS = [
   {
     title: "Attend unlimited classes for 14 days",
     body: "Your 14 consecutive days begin on the first Studio E class you attend. Redeem within 3 months of purchase.",
-  },
-] as const
-
-/** Beginner-friendly classes featured for partner-event attendees. */
-export const BEGINNER_SCHEDULE = [
-  {
-    day: "Monday",
-    slots: [
-      { time: "6:30 PM", label: "Salsa Beginner" },
-      { time: "7:30 PM", label: "Bachata Beginner" },
-    ],
-  },
-  {
-    day: "Tuesday",
-    slots: [{ time: "8:00 PM", label: "Bachata Beginner" }],
-  },
-  {
-    day: "Wednesday",
-    slots: [
-      { time: "6:30 PM", label: "Salsa Beginner" },
-      { time: "7:30 PM", label: "Cumbia Beginner" },
-    ],
-  },
-  {
-    day: "Thursday",
-    slots: [{ time: "6:00 PM", label: "Bachata Beginner" }],
-  },
-  {
-    day: "Saturday",
-    slots: [
-      { time: "11:00 AM", label: "Salsa Beginner" },
-      { time: "12:00 PM", label: "Bachata Beginner" },
-    ],
   },
 ] as const
 
