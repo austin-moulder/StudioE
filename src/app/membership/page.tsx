@@ -151,9 +151,9 @@ export default function MembershipPage() {
                     <h3 className="text-4xl font-black mb-2">Gold Plan</h3>
                     <p className="text-white/80 italic text-lg mb-4">This is where dancers become great!</p>
                     <div className="flex flex-wrap items-baseline justify-center gap-3">
-                      <span className="text-2xl font-bold text-white/60 line-through">$169</span>
+                      <span className="text-2xl font-bold text-white/60 line-through">$220</span>
                       <span className="text-5xl font-black">
-                        $124<span className="text-xl font-bold"> / every 4 weeks</span>
+                        $149<span className="text-xl font-bold"> / every 4 weeks</span>
                       </span>
                     </div>
                     <p className="mt-2 text-sm text-white/80">When you sign up before your first class</p>
@@ -205,9 +205,9 @@ export default function MembershipPage() {
                     <h3 className="text-4xl font-black mb-2">Bronze Plan</h3>
                     <p className="text-white/80 italic text-lg mb-4">Steady progress, flexible commitment</p>
                     <div className="flex flex-wrap items-baseline justify-center gap-3">
-                      <span className="text-2xl font-bold text-white/60 line-through">$119</span>
+                      <span className="text-2xl font-bold text-white/60 line-through">$120</span>
                       <span className="text-5xl font-black">
-                        $89<span className="text-xl font-bold"> / every 4 weeks</span>
+                        $99<span className="text-xl font-bold"> / every 4 weeks</span>
                       </span>
                     </div>
                     <p className="mt-2 text-sm text-white/80">When you sign up before your first class</p>

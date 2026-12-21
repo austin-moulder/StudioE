@@ -85,7 +85,7 @@ const rows: Row[] = [
     feature: "Pricing",
     studioE: {
       kind: "text",
-      value: "Starting at $89 for any 4 classes",
+      value: "Starting at $99 for any 4 classes",
       emphasis: true,
     },
     latinRhythms: { kind: "text", value: "$100 / 4-week session of the same class" },

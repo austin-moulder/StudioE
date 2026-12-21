@@ -20,8 +20,8 @@ export const PLANS = [
   {
     id: "bronze",
     name: "Bronze",
-    regular: 119,
-    price: 89,
+    regular: 120,
+    price: 99,
     cadence: "every 4 weeks",
     href: CHECKOUT_URL,
     cta: "Get Bronze & Gift 28 Days",

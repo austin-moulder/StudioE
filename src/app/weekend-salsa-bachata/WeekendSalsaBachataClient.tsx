@@ -205,7 +205,10 @@ export default function WeekendSalsaBachataClient() {
                 <h3 className="font-montserrat text-2xl font-black uppercase tracking-wide text-[#1C1410]">
                   {plan.name}
                 </h3>
-                <p className="mt-3 flex items-baseline gap-1">
+                <p className="mt-3 flex flex-wrap items-baseline gap-2">
+                  <span className="font-montserrat text-xl font-bold text-stone-400 line-through">
+                    ${plan.regular}
+                  </span>
                   <span className="font-montserrat text-4xl font-black text-[#1C1410]">
                     ${plan.price}
                   </span>

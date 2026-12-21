@@ -51,7 +51,7 @@ export default function BuyOneGiftOnePage() {
         <BuyOneGiftOneClient />
       </Suspense>
       <p className="sr-only">
-        {COPY.offerLine} at {STUDIO.name}, {STUDIO.addressLine}, {STUDIO.cityLine}. Bronze is $89
+        {COPY.offerLine} at {STUDIO.name}, {STUDIO.addressLine}, {STUDIO.cityLine}. Bronze is $99
         every 4 weeks. The gifted membership is 28 days for one
         recipient and does not automatically renew.
       </p>

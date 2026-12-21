@@ -108,8 +108,8 @@ export const PLANS = [
   {
     id: "bronze",
     name: "Bronze",
-    regular: 119,
-    price: 89,
+    regular: 120,
+    price: 99,
     cadence: "every 4 weeks",
     frequency: "1 class per week",
     href: "https://link.fastpaydirect.com/payment-link/6ab3f511baea3cadef54ed93",
@@ -125,8 +125,8 @@ export const PLANS = [
   {
     id: "gold",
     name: "Gold",
-    regular: 169,
-    price: 124,
+    regular: 220,
+    price: 149,
     cadence: "every 4 weeks",
     frequency: "2 classes per week",
     featured: true,
@@ -254,7 +254,7 @@ export const FAQS = [
   {
     question: "What’s the difference between Bronze and Gold?",
     answer:
-      "Bronze is 1 class per week at $89 every 4 weeks (regularly $119). Gold is 2 classes per week at $124 every 4 weeks (regularly $169).",
+      "Bronze is 1 class per week at $99 every 4 weeks (regularly $120). Gold is 2 classes per week at $149 every 4 weeks (regularly $220).",
   },
   {
     question: "Is there a long-term commitment?",

@@ -29,7 +29,8 @@ export const MEMBERSHIPS = [
   {
     id: "bronze",
     name: "Bronze",
-    price: 89,
+    regular: 120,
+    price: 99,
     cadence: "every 4 weeks",
     cta: "START WITH ONE CLASS",
     featured: false,
@@ -43,7 +44,8 @@ export const MEMBERSHIPS = [
   {
     id: "gold",
     name: "Gold",
-    price: 124,
+    regular: 220,
+    price: 149,
     cadence: "every 4 weeks",
     cta: "START WITH BOTH CLASSES",
     featured: true,
