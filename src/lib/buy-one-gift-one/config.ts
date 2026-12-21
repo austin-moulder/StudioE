@@ -76,6 +76,7 @@ export const PHOTOS = {
 } as const
 
 export const COPY = {
+  headerLabel: "Buy one · Gift one",
   eyebrow: "Valentine’s at Studio E · Paseo Boricua",
   offerLine: "Buy a 28-Day Membership. Gift 28 Days of Dance.",
   headline: "Give Someone You Love 28 Days of Dance ❤️",
@@ -98,9 +99,9 @@ export const COPY = {
   finalHeadline: "Give them the month. Dance it with them.",
   finalBody:
     "Pick Bronze or Gold before February 14 at 11:59pm. We’ll have a gift certificate at the studio so the surprise lands the way you want it to.",
-  redeemHeadline: "Redeem the gift",
+  redeemHeadline: "After checkout, text their name",
   redeemBody:
-    "After you buy, reply to the confirmation text with A) the start date and B) the gift recipient. Do this within 3 months of purchase.",
+    "Reply to the confirmation text with the gift recipient’s name. Do this within 3 months of purchase. If you do not, the membership renews 28 days after the initial payment.",
 } as const
 
 export const WHY = [
@@ -122,7 +123,7 @@ export const RECIPIENT = [
   "One recipient only — not a second membership for you",
   "28 days of the same plan you buy: Bronze or Gold",
   "The gifted month does not automatically renew",
-  "Redeem within 3 months of purchase",
+  "After checkout, text their name to the confirmation message",
   "After those 28 days, they can continue with Bronze, Gold, or the 28-Day Challenge",
 ] as const
 
@@ -133,11 +134,11 @@ export const STEPS = [
   },
   {
     title: "Gift",
-    body: "We keep special gift certificates at the studio for the big surprise. Reply to your confirmation text with the start date and the person you’re gifting.",
+    body: "We keep special gift certificates at the studio for the big surprise. After checkout, text their name to the confirmation message.",
   },
   {
     title: "Dance together",
-    body: "Their 28 days begin on the start date you send. You keep your classes. They get a month in the room with you.",
+    body: "Their 28 days begin after you text their name. You keep your classes. They get a month in the room with you.",
   },
   {
     title: "Decide what’s next",
@@ -157,12 +158,12 @@ export const FAQS = [
   },
   {
     question: "How long does the gift last?",
-    answer: "28 days, starting on the date you send in your confirmation text.",
+    answer: "28 days. After checkout, text their name so we can start their guest month.",
   },
   {
     question: "How do I redeem the gift?",
     answer:
-      "Reply to the confirmation message with A) the start date and B) the gift recipient. Do this within 3 months of purchase. If you do not, the membership renews 28 days after the initial payment, the same as a regular membership.",
+      "After checkout, text their name to the confirmation message. Do this within 3 months of purchase. If you do not, the membership renews 28 days after the initial payment, the same as a regular membership.",
   },
   {
     question: "How do I cancel my membership?",
@@ -184,6 +185,14 @@ export const FAQS = [
     answer: "2657 W Division Street, Chicago, on Paseo Boricua.",
   },
 ] as const
+
+export const UTM = {
+  utm_source: "valentines",
+  utm_medium: "landing",
+  utm_campaign: "buy_one_gift_one",
+} as const
+
+export const TRACKING_NAME = "Buy One Gift One" as const
 
 export function isPlanId(value: string | null): value is PlanId {
   return value === "bronze" || value === "gold"

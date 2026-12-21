@@ -33,6 +33,7 @@ const HIDE_CHROME_PATHS = [
   "/instructor-lab",
   "/welcome-back",
   "/buy-one-gift-one",
+  "/christmas-gift",
 ]
 
 export default function SiteChrome({ children }: { children: React.ReactNode }) {
