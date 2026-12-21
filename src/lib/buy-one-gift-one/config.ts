@@ -13,7 +13,9 @@ export const STUDIO = {
   neighborhood: "Paseo Boricua",
 } as const
 
-/** Same FastPay links as the membership page Bronze and Gold buttons. */
+export const CHECKOUT_URL = "https://studioe-danceclassestraining.com/bronze-plan-bogo" as const
+
+/** Bronze is the only membership offered on the gift landings. */
 export const PLANS = [
   {
     id: "bronze",
@@ -21,7 +23,7 @@ export const PLANS = [
     regular: 119,
     price: 89,
     cadence: "every 4 weeks",
-    href: "https://link.fastpaydirect.com/payment-link/6a8db4c6d6768df054447dd0",
+    href: CHECKOUT_URL,
     cta: "Get Bronze & Gift 28 Days",
     featured: false,
     tagline: "Steady progress for you. A full month of Bronze for someone you love.",
@@ -32,25 +34,6 @@ export const PLANS = [
       "Billing continues on the normal 4-week cycle",
     ],
     giftGets: "One free 28-day Bronze guest membership for one person you choose.",
-  },
-  {
-    id: "gold",
-    name: "Gold",
-    regular: 169,
-    price: 124,
-    cadence: "every 4 weeks",
-    href: "https://link.fastpaydirect.com/payment-link/6a8db489f9c8c807930b9f2b",
-    cta: "Get Gold & Gift 28 Days",
-    featured: true,
-    tagline: "More classes for you. A full month of Gold for someone you love.",
-    buyerGets: [
-      "Your Gold membership: 8 classes every 4 weeks",
-      "Exclusive member events and happy hour socials",
-      "1:1 weekly support",
-      "1 guest pass every 4 weeks",
-      "Billing continues on the normal 4-week cycle",
-    ],
-    giftGets: "One free 28-day Gold guest membership for one person you choose.",
   },
 ] as const
 
@@ -82,23 +65,25 @@ export const COPY = {
   headline: "Give Someone You Love 28 Days of Dance ❤️",
   subheadline:
     "Join Studio E, then gift a full month of Latin dance, confidence, community, and unforgettable nights to someone special.",
-  primaryCta: "Choose Your Membership & Gift Their Month",
-  stickyCta: "Choose Bronze or Gold",
+  primaryCta: "Get Bronze & Gift Their Month",
+  stickyCta: "Get Bronze & Gift 28 Days",
   urgency:
     "Valentine’s offer ends February 14 at 11:59pm or when gift memberships sell out.",
   offerEnded: "This Valentine’s gift offer ended February 14 at 11:59pm.",
   whyHeadline: "Better than another gift that gets tossed",
   whyBody:
     "Flowers fade. Chocolate disappears. Twenty-eight days at Studio E is something you can do together — and something they can keep.",
-  plansHeadline: "Choose Bronze or Gold",
+  plansHeadline: "Get Bronze. Gift 28 Days.",
   plansBody:
-    "You join on the normal 4-week membership. They receive one free 28-day guest membership. That gift is for one person, lasts 28 days, and does not renew on its own.",
+    "You join Bronze on the normal 4-week membership. They receive one free 28-day guest membership. That gift is for one person, lasts 28 days, and does not renew on its own.",
+  checkoutHeadline: "Complete checkout",
+  checkoutHelper: "Enter your details below to start Bronze and gift their 28 days.",
   recipientHeadline: "What they receive",
   howHeadline: "How it works",
   faqHeadline: "FAQ",
   finalHeadline: "Give them the month. Dance it with them.",
   finalBody:
-    "Pick Bronze or Gold before February 14 at 11:59pm. We’ll have a gift certificate at the studio so the surprise lands the way you want it to.",
+    "Get Bronze before February 14 at 11:59pm. We’ll have a gift certificate at the studio so the surprise lands the way you want it to.",
   redeemHeadline: "After checkout, text their name",
   redeemBody:
     "Reply to the confirmation text with the gift recipient’s name. Do this within 3 months of purchase. If you do not, the membership renews 28 days after the initial payment.",
@@ -121,7 +106,7 @@ export const WHY = [
 
 export const RECIPIENT = [
   "One recipient only — not a second membership for you",
-  "28 days of the same plan you buy: Bronze or Gold",
+  "28 days of Bronze, the same plan you buy",
   "The gifted month does not automatically renew",
   "After checkout, text their name to the confirmation message",
   "After those 28 days, they can continue with Bronze, Gold, or the 28-Day Challenge",
@@ -130,7 +115,7 @@ export const RECIPIENT = [
 export const STEPS = [
   {
     title: "Buy",
-    body: "Choose Bronze or Gold. Your membership bills every 4 weeks, the same way every Studio E membership does.",
+    body: "Get Bronze. Your membership bills every 4 weeks, the same way every Studio E membership does.",
   },
   {
     title: "Gift",
@@ -150,7 +135,7 @@ export const FAQS = [
   {
     question: "Is this two memberships?",
     answer:
-      "No. You buy one membership — Bronze or Gold — and it keeps billing every 4 weeks. The person you love receives one free 28-day guest membership. That gift does not automatically renew.",
+      "No. You buy one Bronze membership, and it keeps billing every 4 weeks. The person you love receives one free 28-day guest membership. That gift does not automatically renew.",
   },
   {
     question: "Who can receive the gift?",
@@ -195,5 +180,5 @@ export const UTM = {
 export const TRACKING_NAME = "Buy One Gift One" as const
 
 export function isPlanId(value: string | null): value is PlanId {
-  return value === "bronze" || value === "gold"
+  return value === "bronze"
 }

@@ -8,7 +8,7 @@ import ChristmasGiftClient from "./ChristmasGiftClient"
 export const metadata: Metadata = {
   title: "Christmas Gift | 28 Days of Dance",
   description:
-    "Buy a Studio E Bronze or Gold membership and gift someone you love 28 days of Latin dance this Christmas. One recipient. Their month does not renew. Offer ends December 25 at 11:59pm.",
+    "Buy a Studio E Bronze membership and gift someone you love 28 days of Latin dance this Christmas. One recipient. Their month does not renew. Offer ends December 25 at 11:59pm.",
   openGraph: {
     title: "Give Someone You Love 28 Days of Dance",
     description: COPY.subheadline,
@@ -52,7 +52,7 @@ export default function ChristmasGiftPage() {
       </Suspense>
       <p className="sr-only">
         {COPY.offerLine} at {STUDIO.name}, {STUDIO.addressLine}, {STUDIO.cityLine}. Bronze is $89
-        every 4 weeks. Gold is $124 every 4 weeks. The gifted membership is 28 days for one
+        every 4 weeks. The gifted membership is 28 days for one
         recipient and does not automatically renew. After checkout, text their name.
       </p>
     </>

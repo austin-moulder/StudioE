@@ -9,6 +9,7 @@ import StudioELogo from "@/components/StudioELogo"
 import { getCountdownParts, type CountdownParts } from "@/lib/popup-class/event-time"
 import { buildPopupCheckoutUrl } from "@/lib/popup-class/types"
 import {
+  CHECKOUT_URL,
   isPlanId,
   PHOTOS,
   PLANS,
@@ -16,7 +17,6 @@ import {
   STEPS,
   STUDIO,
   WHY,
-  type PlanId,
 } from "@/lib/buy-one-gift-one/config"
 
 declare global {
@@ -40,6 +40,8 @@ export type GiftMembershipCopy = {
   whyBody: string
   plansHeadline: string
   plansBody: string
+  checkoutHeadline: string
+  checkoutHelper: string
   recipientHeadline: string
   howHeadline: string
   faqHeadline: string
@@ -120,8 +122,10 @@ export default function GiftMembershipLanding({
   const [mounted, setMounted] = useState(false)
   const [parts, setParts] = useState<CountdownParts>(() => getCountdownParts(offerEndsMs))
   const [ended, setEnded] = useState(false)
+  const [checkoutSrc, setCheckoutSrc] = useState<string | null>(null)
   const purchasedPlan = searchParams.get("purchase")
   const purchaseConfirmed = isPlanId(purchasedPlan) ? purchasedPlan : null
+  const bronze = PLANS[0]
 
   useEffect(() => {
     setMounted(true)
@@ -143,11 +147,10 @@ export default function GiftMembershipLanding({
     } catch {
       /* still fire once per mount if storage is blocked */
     }
-    const plan = PLANS.find((item) => item.id === purchaseConfirmed)
     track("Purchase", {
-      content_name: `${trackingName} — ${plan?.name ?? purchaseConfirmed}`,
+      content_name: `${trackingName} — ${bronze.name}`,
       content_ids: [purchaseConfirmed],
-      value: plan?.price,
+      value: bronze.price,
       currency: "USD",
     })
     track(
@@ -159,7 +162,7 @@ export default function GiftMembershipLanding({
       true
     )
     document.getElementById("redeem")?.scrollIntoView({ behavior: "smooth", block: "start" })
-  }, [purchaseConfirmed, purchaseStorageKey, trackingName])
+  }, [bronze.name, bronze.price, purchaseConfirmed, purchaseStorageKey, trackingName])
 
   useEffect(() => {
     const tick = () => {
@@ -172,44 +175,32 @@ export default function GiftMembershipLanding({
     return () => window.clearInterval(id)
   }, [offerEndsMs])
 
+  useEffect(() => {
+    if (ended) {
+      setCheckoutSrc(null)
+      return
+    }
+    setCheckoutSrc(
+      buildPopupCheckoutUrl(CHECKOUT_URL, utm, {
+        placement: "embed",
+        plan: bronze.id,
+      })
+    )
+  }, [bronze.id, ended, utm])
+
   const scrollToPurchase = useCallback(
     (placement: string) => {
       track("cta_click", { content_name: trackingName, placement }, true)
-      document.getElementById("purchase")?.scrollIntoView({ behavior: "smooth", block: "start" })
-    },
-    [trackingName]
-  )
-
-  const choosePlan = useCallback(
-    (planId: PlanId, placement: string) => {
-      if (ended) return
-      const plan = PLANS.find((item) => item.id === planId)
-      if (!plan) return
-      track(
-        "membership_selected",
-        {
-          content_name: plan.name,
-          content_ids: [plan.id],
-          value: plan.price,
-          currency: "USD",
-          placement,
-        },
-        true
-      )
       track("InitiateCheckout", {
-        content_name: `${trackingName} — ${plan.name}`,
-        content_ids: [plan.id],
-        value: plan.price,
+        content_name: `${trackingName} — ${bronze.name}`,
+        content_ids: [bronze.id],
+        value: bronze.price,
         currency: "USD",
         placement,
       })
-      const url = buildPopupCheckoutUrl(plan.href, utm, {
-        placement,
-        plan: plan.id,
-      })
-      window.open(url, "_blank", "noopener,noreferrer")
+      document.getElementById("purchase")?.scrollIntoView({ behavior: "smooth", block: "start" })
     },
-    [ended, trackingName, utm]
+    [bronze.id, bronze.name, bronze.price, trackingName]
   )
 
   return (
@@ -317,80 +308,76 @@ export default function GiftMembershipLanding({
             {copy.plansHeadline}
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-center text-base text-white/75">{copy.plansBody}</p>
-          <div className="mt-10 grid gap-6 lg:grid-cols-2">
-            {PLANS.map((plan) => (
-              <article
-                key={plan.id}
-                className={`flex flex-col rounded-3xl border p-6 sm:p-8 ${
-                  plan.featured
-                    ? "border-[#E8C97A] bg-white text-[#1C1410]"
-                    : "border-[#CD7F32]/50 bg-white/5 text-white"
-                }`}
-              >
-                <p
-                  className={`font-montserrat text-xs font-bold uppercase tracking-[0.18em] ${
-                    plan.featured ? "text-[#B8860B]" : "text-[#E8B48A]"
-                  }`}
-                >
-                  {plan.featured ? "Gold membership" : "Bronze membership"}
-                </p>
-                <h3 className="mt-2 font-montserrat text-3xl font-black">{plan.name}</h3>
-                <p className={`mt-2 text-sm ${plan.featured ? "text-stone-600" : "text-white/70"}`}>
-                  {plan.tagline}
-                </p>
-                <div className="mt-4 flex flex-wrap items-baseline gap-2">
-                  <span
-                    className={`font-montserrat text-xl font-bold line-through ${
-                      plan.featured ? "text-stone-400" : "text-white/40"
-                    }`}
-                  >
-                    ${plan.regular}
-                  </span>
-                  <span className="font-montserrat text-5xl font-black">${plan.price}</span>
-                  <span className={`text-sm ${plan.featured ? "text-stone-500" : "text-white/60"}`}>
-                    / {plan.cadence}
-                  </span>
-                </div>
-                <p className={`mt-3 text-sm font-semibold ${plan.featured ? "text-stone-800" : "text-white"}`}>
-                  {plan.giftGets}
-                </p>
-                <ul className="mt-5 flex-1 space-y-2.5">
-                  {plan.buyerGets.map((item) => (
-                    <li
-                      key={item}
-                      className={`flex items-start gap-2.5 text-sm ${
-                        plan.featured ? "text-stone-700" : "text-white/85"
-                      }`}
-                    >
-                      <Check
-                        className={`mt-0.5 h-4 w-4 shrink-0 ${
-                          plan.featured ? "text-[#B8860B]" : "text-[#E8B48A]"
-                        }`}
-                        aria-hidden
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <button
-                  type="button"
-                  disabled={ended}
-                  onClick={() => choosePlan(plan.id, "plans")}
-                  className={`mt-8 inline-flex w-full items-center justify-center rounded-2xl px-6 py-4 text-center font-montserrat text-base font-black uppercase tracking-wide text-white transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-50 ${
-                    plan.featured
-                      ? "bg-gradient-to-r from-yellow-500 to-yellow-600"
-                      : "bg-[#CD7F32] hover:bg-[#CD7F32]/90"
-                  }`}
-                >
-                  {ended ? "Offer ended" : plan.cta}
-                </button>
-              </article>
-            ))}
-          </div>
+          <article className="mx-auto mt-10 flex max-w-xl flex-col rounded-3xl border border-[#CD7F32]/50 bg-white/5 p-6 text-white sm:p-8">
+            <p className="font-montserrat text-xs font-bold uppercase tracking-[0.18em] text-[#E8B48A]">
+              Bronze membership
+            </p>
+            <h3 className="mt-2 font-montserrat text-3xl font-black">{bronze.name}</h3>
+            <p className="mt-2 text-sm text-white/70">{bronze.tagline}</p>
+            <div className="mt-4 flex flex-wrap items-baseline gap-2">
+              <span className="font-montserrat text-xl font-bold text-white/40 line-through">
+                ${bronze.regular}
+              </span>
+              <span className="font-montserrat text-5xl font-black">${bronze.price}</span>
+              <span className="text-sm text-white/60">/ {bronze.cadence}</span>
+            </div>
+            <p className="mt-3 text-sm font-semibold text-white">{bronze.giftGets}</p>
+            <ul className="mt-5 space-y-2.5">
+              {bronze.buyerGets.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-sm text-white/85">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#E8B48A]" aria-hidden />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
           <p className="mx-auto mt-6 max-w-2xl text-center text-sm leading-relaxed text-white/60">
             Your membership is the one that continues. Their 28 days are a guest month for one
             person and do not automatically renew.
           </p>
+          {ended ? (
+            <p className="mt-8 text-center font-montserrat text-sm font-bold text-[#FF7A5A]">
+              {copy.offerEnded}
+            </p>
+          ) : (
+            <div className="mx-auto mt-10 max-w-xl">
+              <h3 className="text-center font-montserrat text-2xl font-black tracking-tight">
+                {copy.checkoutHeadline}
+              </h3>
+              <p className="mx-auto mt-2 max-w-md text-center text-sm text-white/70">
+                {copy.checkoutHelper}
+              </p>
+              <div className="mt-6 overflow-hidden rounded-2xl border border-white/15 bg-white shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
+                {checkoutSrc ? (
+                  <iframe
+                    src={checkoutSrc}
+                    title="Studio E Bronze buy one gift one checkout"
+                    className="block min-h-[820px] w-full border-0 bg-white"
+                    loading="eager"
+                    allow="payment *"
+                  />
+                ) : (
+                  <div className="flex min-h-[240px] items-center justify-center text-sm text-stone-500">
+                    Loading checkout…
+                  </div>
+                )}
+              </div>
+              {checkoutSrc ? (
+                <p className="mt-4 text-center text-sm text-white/65">
+                  If the form doesn&apos;t load,{" "}
+                  <a
+                    href={checkoutSrc}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[#FF7A5A] underline underline-offset-2"
+                  >
+                    open checkout in a new tab
+                  </a>
+                  .
+                </p>
+              ) : null}
+            </div>
+          )}
         </div>
       </section>
 
@@ -485,8 +472,7 @@ export default function GiftMembershipLanding({
           </p>
           {purchaseConfirmed ? (
             <p className="mt-4 text-sm font-semibold text-[#FF7A5A]">
-              {purchaseConfirmed === "gold" ? "Gold" : "Bronze"} purchase recorded. Text their name
-              on your confirmation message.
+              Bronze purchase recorded. Text their name on your confirmation message.
             </p>
           ) : null}
         </div>
