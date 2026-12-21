@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: COPY.pageTitle,
     description: COPY.metaDescription,
-    images: [{ url: IMAGES.hero, width: 1200, height: 800, alt: "Studio E private dance lesson" }],
+    images: [{ url: IMAGES.hero, width: 1200, height: 800, alt: "Studio E couples private dance lesson" }],
   },
 }
 

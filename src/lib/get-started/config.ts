@@ -1,5 +1,5 @@
 /**
- * Config for /get-started — $39 private lesson landing.
+ * Config for /get-started — $39 couples private lesson landing.
  */
 
 export const CHECKOUT_URL =
@@ -16,7 +16,7 @@ export const PRICING = {
   sale: 39,
   savings: 111,
   savingsPercentLabel: "74% off",
-  duration: "60-minute private lesson",
+  duration: "60-minute couples private",
 } as const
 
 export const LOCATION = {
@@ -55,79 +55,83 @@ export const VIDEO_EMBED = "https://www.youtube.com/embed/-q-yfv1YEI0" as const
 
 export const COPY = {
   brand: "Studio E",
-  pageTitle: "First Private Dance Lesson for $39 | Studio E Chicago",
+  pageTitle: "Couples Private Dance Lesson for $39 | Studio E Chicago",
   metaDescription:
-    "Get a 60-minute private dance lesson at Studio E for $39 (normally $150). Beginner-friendly, no partner required. Humboldt Park, Chicago.",
-  positioning: "Your fastest way to stop feeling lost on the dance floor.",
-  heroHeadline: "Get Your First Private Dance Lesson for $39.",
+    "Book a 60-minute couples private dance lesson at Studio E for $39 (normally $150). Learn together in Humboldt Park, Chicago. Sign up for an eligible program together after and get your private back.",
+  positioning: "The fastest way for you two to feel comfortable dancing together.",
+  heroHeadline: "Get Your Couples Private Dance Lesson for $39.",
   heroSubheadline:
-    "Get 60 minutes of personalized dance instruction at Studio E, normally $150. Start with a private lesson built around your goals, your level, and the kind of dancing you actually want to do.",
-  primaryCta: "Claim My $39 Private",
-  stickyCta: "Claim My $39 Private",
+    "Get 60 minutes of personalized dance instruction for you and your partner at Studio E, normally $150. One private, both of you — built around your goals, your level, and the kind of dancing you want to do together.",
+  primaryCta: "Claim Our $39 Couples Private",
+  stickyCta: "Claim Our $39 Couples Private",
   trustMicrocopy:
-    "Secure checkout. After purchase, reply with 2–3 times that work for you next week and which dance you'd like to learn: salsa, bachata, cumbia, merengue, chacha, twerk, afrocuban, reggaeton.",
-  valueHeadline: "Why start with a private",
+    "Secure checkout. $39 covers both of you. After purchase, reply with 2–3 times that work next week and which dance you'd like to learn together: salsa, bachata, cumbia, merengue, chacha, twerk, afrocuban, reggaeton.",
+  promoEyebrow: "Special promotion in your session",
+  promoHeadline: "Sign up together after your private — get the whole private back.",
+  promoBody:
+    "During your couples private, we’ll share a special promotion. If you sign up for any eligible Studio E program together after the private, you get the cost of your entire private back — for free.",
+  valueHeadline: "Why start with a couples private",
   stepsHeadline: "How it works",
   whoHeadline: "Who this is for",
-  topicsHeadline: "What you can work on",
+  topicsHeadline: "What you can work on together",
   proofHeadline: "Chicago’s Latin social dance community",
   proofBody:
     "Confidence through movement. Belonging before perfection. Street-style Latin social dancing in Humboldt Park.",
-  scarcityHeadline: "Privates Available This Month",
-  scarcityLine: (n: number) => `Only ${n} of 20 Privates Remaining`,
-  rolloverEyebrow: "Bonus if you continue",
-  rolloverHeadline: "Your $39 private can roll into the 28-Day Challenge",
+  scarcityHeadline: "Couples Privates Available This Month",
+  scarcityLine: (n: number) => `Only ${n} of 20 Couples Privates Remaining`,
+  rolloverEyebrow: "Special promotion in your session",
+  rolloverHeadline: "Sign up together after the private — get your entire private back.",
   rolloverBody:
-    "After your private, we’ll show you the next best path if you want to keep progressing. If you enroll in the 28-Day Challenge under the current terms, your $39 private can be credited toward that purchase.",
-  finalHeadline: "Stop Waiting to Feel Comfortable Dancing.",
+    "During your session, we’ll offer a special promotion. If you both sign up for any eligible Studio E program together after the private, you get the cost of your entire private back — for free. You’re never obligated to enroll.",
+  finalHeadline: "Learn to Dance Together.",
   finalSubheadline:
-    "Start with one focused private lesson and leave knowing exactly what to work on next.",
+    "Start with one focused couples private and leave knowing exactly what to work on next — as a pair.",
 } as const
 
 export const VALUE_CARDS = [
   {
-    title: "Personalized instruction",
-    body: "One-on-one attention focused on your goals, level, and pace.",
+    title: "Instruction built for two",
+    body: "One private for both of you, focused on your goals, level, and pace as a couple.",
   },
   {
     title: "Learn what you actually want",
-    body: "Pick the style and skills that matter to you — not a one-size-fits-all curriculum.",
+    body: "Pick the style and skills that matter to you two — not a one-size-fits-all curriculum.",
   },
   {
-    title: "Build confidence faster",
-    body: "Clarify the basics so group classes and socials feel less overwhelming.",
+    title: "Build confidence together",
+    body: "Clarify the basics so group classes, dates, and socials feel less overwhelming as a pair.",
   },
   {
-    title: "No partner or experience required",
-    body: "Come solo. Beginners are welcome. We’ll meet you where you are.",
+    title: "Beginner couples welcome",
+    body: "No experience required. We’ll meet you both where you are and help you move together.",
   },
 ] as const
 
 export const STEPS = [
   {
-    title: "Purchase your private",
-    body: "Secure your $39 lesson through checkout below. Scheduling comes after payment.",
+    title: "Purchase your couples private",
+    body: "Secure your $39 lesson for both of you through checkout below. Scheduling comes after payment.",
   },
   {
     title: "Reply with 2–3 available times",
-    body: "After purchase, reply with times that work for you during the following week.",
+    body: "After purchase, reply with times that work for both of you during the following week.",
   },
   {
     title: "Reply with your preferred topic",
-    body: "Choose what you want to work on: salsa, bachata, cumbia, merengue, chacha, twerk, reggaeton, heels, or styling.",
+    body: "Choose what you want to work on together: salsa, bachata, cumbia, merengue, chacha, twerk, reggaeton, heels, or styling.",
   },
   {
-    title: "Show up and begin your dance journey",
-    body: "Arrive at Studio E ready for 60 minutes of focused, personalized instruction.",
+    title: "Show up together and start dancing",
+    body: "Arrive at Studio E as a couple, ready for 60 minutes of focused, personalized instruction.",
   },
 ] as const
 
 export const WHO_FOR = [
-  "Complete beginners",
-  "People who feel awkward in group classes",
-  "Students who want faster progress",
-  "Couples or solo dancers",
-  "People preparing for socials, dates, events, or travel",
+  "Couples who want to learn to dance together",
+  "Beginner couples with little or no dance experience",
+  "Partners who feel awkward in group classes",
+  "Couples preparing for a wedding, date night, social, or trip",
+  "Pairs who want faster progress than a group class alone",
 ] as const
 
 export const TOPICS = [
@@ -165,48 +169,48 @@ export const FAQS = [
   {
     question: "Is this really only $39?",
     answer:
-      "Yes. This private is $39 for a full 60-minute private dance lesson at Studio E.",
+      "Yes. This is $39 for a full 60-minute couples private dance lesson at Studio E — both of you, one price.",
   },
   {
     question: "What is the normal price?",
-    answer: "A standard 60-minute private lesson at Studio E is $150. This offer is $39.",
+    answer: "A standard 60-minute private lesson at Studio E is $150. This couples offer is $39.",
   },
   {
-    question: "Do I need a partner?",
+    question: "Is this private for couples?",
     answer:
-      "You do not need a partner. If you want to sign up with someone else, it's the same price — just $39 total.",
+      "Yes. This $39 private is designed for you and your partner. Both of you attend the same 60-minute session, and $39 covers the couple.",
   },
   {
-    question: "What styles can I learn?",
+    question: "What styles can we learn?",
     answer:
       "You can request salsa, bachata, cumbia, merengue, cha-cha, twerk, afrocuban, reggaeton, heels, styling, and related fundamentals like timing, basic steps, partner connection, leading, or following.",
   },
   {
-    question: "I have never danced before. Is this for me?",
+    question: "We have never danced before. Is this for us?",
     answer:
-      "Yes. This private is beginner-friendly and built around your level. No experience required.",
+      "Yes. This couples private is beginner-friendly and built around your level as a pair. No experience required.",
   },
   {
-    question: "How do I schedule after purchasing?",
+    question: "How do we schedule after purchasing?",
     answer:
-      "After checkout, reply with 2–3 available times during the following week and which dance you'd like to learn. We’ll confirm your lesson from there.",
+      "After checkout, reply with 2–3 available times during the following week and which dance you'd like to learn together. We’ll confirm your lesson from there.",
   },
   {
-    question: "When will I hear from Studio E?",
+    question: "When will we hear from Studio E?",
     answer:
-      "After you purchase, you’ll receive instructions to reply with your availability and preferred topic so we can book your private.",
+      "After you purchase, you’ll receive instructions to reply with your availability and preferred topic so we can book your couples private.",
   },
   {
-    question: "Can I use the $39 toward the 28-Day Challenge?",
+    question: "What’s the special promotion after the private?",
     answer:
-      "After your private, we’ll show you the next best path if you want to keep progressing. If you enroll in the 28-Day Challenge under the current terms, your $39 private can be credited toward that purchase. You’re never obligated to enroll.",
+      "During your session, we’ll share a special promotion. If you sign up for any eligible Studio E program together after the private, you get the cost of your entire private back — for free. You’re never obligated to enroll.",
   },
   {
     question: "Where is Studio E located?",
     answer: "Studio E is at 2657 W Division Street, Chicago, IL 60622 (Humboldt Park / Paseo Boricua).",
   },
   {
-    question: "What happens if I need to reschedule?",
+    question: "What happens if we need to reschedule?",
     answer:
       "Private appointments and lessons follow a 24-hour reschedule policy. A reschedule requested within 24 hours of the appointment start will not be honored, and the private will be forfeited.",
   },

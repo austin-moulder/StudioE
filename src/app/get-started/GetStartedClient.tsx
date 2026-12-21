@@ -85,7 +85,7 @@ function CheckoutEmbed({ src, tall }: { src: string | null; tall?: boolean }) {
       {src ? (
         <iframe
           src={src}
-          title="Studio E $39 private lesson checkout"
+          title="Studio E $39 couples private lesson checkout"
           className={`block w-full border-0 bg-white ${tall ? "min-h-[900px]" : "min-h-[820px]"}`}
           loading="lazy"
           allow="payment *"
@@ -112,7 +112,7 @@ function scrollToCheckout() {
 function ScrollCta({ placement, label = COPY.primaryCta }: { placement: string; label?: string }) {
   const onClick = useCallback(() => {
     trackMeta("InitiateCheckout", {
-      content_name: "Private Lesson $39",
+      content_name: "Couples Private Lesson $39",
       value: PRICING.sale,
       currency: "USD",
       placement,
@@ -135,7 +135,7 @@ export default function GetStartedClient() {
   useEffect(() => {
     setSpotsLeft(getSpotsLeft())
     trackMeta("ViewContent", {
-      content_name: "Private Lesson $39",
+      content_name: "Couples Private Lesson $39",
       content_category: "private_lesson",
       value: PRICING.sale,
       currency: "USD",
@@ -149,7 +149,7 @@ export default function GetStartedClient() {
       <section className="relative isolate overflow-hidden bg-stone-950 text-white">
         <Image
           src={IMAGES.hero}
-          alt="Private dance lesson at Studio E Chicago"
+          alt="Couples private dance lesson at Studio E Chicago"
           fill
           priority
           className="object-cover object-center opacity-35"
@@ -171,6 +171,16 @@ export default function GetStartedClient() {
             <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg lg:mx-0">
               {COPY.heroSubheadline}
             </p>
+
+            <div className="mx-auto mt-5 max-w-xl rounded-2xl border border-[#FF7A5A]/40 bg-white/10 px-4 py-4 text-left lg:mx-0">
+              <p className="font-montserrat text-[11px] font-bold uppercase tracking-[0.2em] text-[#FF7A5A]">
+                {COPY.promoEyebrow}
+              </p>
+              <p className="mt-2 font-montserrat text-base font-black leading-snug text-white sm:text-lg">
+                {COPY.promoHeadline}
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-white/80">{COPY.promoBody}</p>
+            </div>
 
             <div className="mx-auto mt-6 inline-flex flex-wrap items-baseline justify-center gap-3 rounded-2xl border border-white/15 bg-black/35 px-5 py-4 lg:mx-0 lg:justify-start">
               <span className="font-montserrat text-2xl font-bold text-white/45 line-through">
@@ -317,7 +327,7 @@ export default function GetStartedClient() {
               ))}
             </ul>
             <p className="mt-4 text-xs text-stone-500">
-              One lesson helps you start clear — we don’t promise a finished result in 60 minutes.
+              One lesson helps you two start clear — we don’t promise a finished result in 60 minutes.
             </p>
           </div>
         </div>
@@ -396,7 +406,7 @@ export default function GetStartedClient() {
           <p className="mt-4 font-montserrat text-3xl font-black tabular-nums text-[#FF3366] sm:text-4xl">
             {spotsLeft != null
               ? COPY.scarcityLine(spotsLeft)
-              : `Only — of ${CAPACITY.total} Privates Remaining`}
+              : `Only — of ${CAPACITY.total} Couples Privates Remaining`}
           </p>
           <div className="mx-auto mt-6 h-3 max-w-sm overflow-hidden rounded-full bg-stone-100">
             <div
